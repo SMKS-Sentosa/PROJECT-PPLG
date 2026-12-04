@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ujian HTML — PPLG</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<!-- ============ 1. LAYAR MASUK ============ -->
+<section id="layar-masuk" class="layar aktif">
+  <div class="kartu-masuk">
+    <p class="mapel" id="teks-mapel"></p>
+    <h1 id="teks-judul"></h1>
+    <form id="form-masuk" autocomplete="off">
+      <label>Nama lengkap
+        <input id="in-nama" required maxlength="60" placeholder="Contoh: Andi Pratama">
+      </label>
+      <div class="baris-2">
+        <label>Kelas
+          <select id="in-kelas" required></select>
+        </label>
+        <label>No. absen
+          <input id="in-absen" type="number" min="1" max="60" required placeholder="1">
+        </label>
+      </div>
+      <div class="petunjuk">
+        <strong>Petunjuk:</strong>
+        <ol>
+          <li>Perhatikan <b>contoh tampilan</b> halaman web pada tab <b>Contoh Tampilan</b>.</li>
+          <li>Tulis kode HTML di kotak kode sehingga hasilnya <b>sama persis</b> dengan contoh.</li>
+          <li>Gunakan struktur HTML lengkap: <code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;body&gt;</code>. Judul tab: <b>Biodata Siswa</b>.</li>
+          <li>Tekan <b>Lihat Hasil</b> untuk membandingkan kodemu dengan contoh.</li>
+          <li>Jika sudah selesai, tekan <b>Kumpulkan</b>. Jawaban yang sudah dikumpulkan tidak bisa diubah.</li>
+        </ol>
+      </div>
+      <button type="submit" class="tombol utama besar">Mulai Ujian</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ 2. LAYAR UJIAN ============ -->
+<section id="layar-ujian" class="layar">
+  <header class="bar-atas">
+    <div>
+      <div class="judul-kecil" id="teks-judul-2"></div>
+      <div class="identitas" id="teks-identitas"></div>
+    </div>
+    <div class="aksi-atas">
+      <span class="status-simpan" id="status-simpan"></span>
+      <button class="tombol utama" id="btn-kumpulkan">Kumpulkan</button>
+    </div>
+  </header>
+
+  <main class="area-ujian">
+    <div class="panel">
+      <div class="tab-bar">
+        <button class="tab aktif" data-tab="contoh">Contoh Tampilan</button>
+        <button class="tab" data-tab="hasil">Hasil Kode Saya</button>
+      </div>
+      <div class="isi-tab aktif" id="tab-contoh">
+        <a id="tautan-contoh" target="_blank" title="Buka gambar ukuran penuh"><img id="gambar-contoh" alt="Contoh tampilan halaman biodata yang harus ditiru"></a>
+      </div>
+      <div class="isi-tab" id="tab-hasil">
+        <iframe id="frame-hasil" sandbox title="Hasil kode"></iframe>
+      </div>
+    </div>
+
+    <div class="panel panel-kode">
+      <div class="tab-bar gelap">
+        <span class="label-kode">Kode HTML kamu</span>
+        <span class="tombol-kecil">
+          <button class="tombol abu" id="btn-rapikan">Rapikan</button>
+          <button class="tombol hijau" id="btn-lihat">Lihat Hasil ▶</button>
+        </span>
+      </div>
+      <textarea id="kode"></textarea>
+    </div>
+  </main>
+</section>
+
+<!-- ============ 3. LAYAR SELESAI ============ -->
+<section id="layar-selesai" class="layar">
+  <div class="kartu-masuk">
+    <div class="centang">✓</div>
+    <h1>Jawaban terkumpul</h1>
+    <p id="teks-selesai"></p>
+    <div id="kotak-nilai" class="kotak-nilai" hidden>
+      <div class="angka-nilai" id="angka-nilai"></div>
+      <table id="tabel-rincian"></table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIALOG ============ -->
+<div class="latar-dialog" id="dialog" hidden>
+  <div class="dialog">
+    <h2 id="dialog-judul"></h2>
+    <p id="dialog-isi"></p>
+    <div class="aksi-dialog" id="dialog-aksi"></div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/css/css.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/htmlmixed/htmlmixed.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/xml-fold.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchtags.min.js"></script>
+<script src="assets/editor.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
