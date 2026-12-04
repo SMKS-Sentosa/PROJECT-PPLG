@@ -6,9 +6,14 @@
 <title>Ujian HTML — PPLG</title>
 <link rel="stylesheet" href="assets/vendor/codemirror/codemirror.css">
 <link rel="stylesheet" href="assets/vendor/codemirror/dracula.css">
-<link rel="stylesheet" href="assets/style.css?v=11">
+<link rel="stylesheet" href="assets/style.css?v=12">
 </head>
 <body>
+<div class="peringatan-desktop" id="peringatan-desktop" hidden>
+  ⚠️ <b>Mode "Situs desktop" Chrome sedang aktif</b>, sehingga tampilan membesar sendiri saat kotak kode disentuh.
+  Matikan lewat menu <b>⋮</b> (kanan atas Chrome) → hapus centang <b>"Situs desktop"</b>.
+  <button type="button" id="tutup-peringatan" aria-label="Tutup">✕</button>
+</div>
 
 <template id="tpl-pribadi">
   <div class="kotak-pribadi">
@@ -87,7 +92,7 @@
       <div id="tag-masuk"></div>
     </section>
     <p class="tautan-guru"><a href="guru.html">🔒 Mode Guru</a></p>
-    <p class="versi">versi 11</p>
+    <p class="versi">versi 12</p>
   </main>
 </section>
 
@@ -231,7 +236,7 @@
     el.hidden = false;
   }, true);
 </script>
-<script src="config.js?v=11"></script>
+<script src="config.js?v=12"></script>
 <script src="assets/vendor/codemirror/codemirror.js"></script>
 <script src="assets/vendor/codemirror/xml.js"></script>
 <script src="assets/vendor/codemirror/javascript.js"></script>
@@ -239,7 +244,7 @@
 <script src="assets/vendor/codemirror/htmlmixed.js"></script>
 <script src="assets/vendor/codemirror/xml-fold.js"></script>
 <script src="assets/vendor/codemirror/matchtags.js"></script>
-<script src="assets/editor.js?v=11"></script>
-<script src="assets/app.js?v=11"></script>
+<script src="assets/editor.js?v=12"></script>
+<script src="assets/app.js?v=12"></script>
 </body>
 </html>

@@ -231,3 +231,6 @@ details li { margin-bottom: 4px; }
 @media (max-width: 640px) { .dua-kolom { grid-template-columns: 1fr; } }
 
 .versi { text-align: center; font-size: .72rem; color: #94a3b8; margin: 0; }
+
+.peringatan-desktop { position: sticky; top: 0; z-index: 40; background: #fef3c7; color: #78350f; border-bottom: 2px solid #f59e0b; padding: 12px 44px 12px 14px; font-size: max(1rem, 3.4vw); line-height: 1.45; }
+.peringatan-desktop button { position: absolute; top: 8px; right: 8px; border: 0; background: transparent; font-size: 1.1rem; cursor: pointer; color: #78350f; }

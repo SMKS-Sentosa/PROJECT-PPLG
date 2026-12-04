@@ -128,6 +128,21 @@
   buatKartuTag($('tag-masuk'), false);
   buatKartuTag($('tag-ujian'), true);
 
+  // ---------- Deteksi mode "Situs desktop" di HP ----------
+  // Di mode ini Chrome memakai lebar ~980px dan mengabaikan pengaturan tampilan HP,
+  // sehingga halaman diperkecil lalu membesar sendiri saat kotak kode disentuh.
+  function cekModeDesktop() {
+    var sentuh = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+    var lebarLayar = Math.min(screen.width, screen.height);
+    var desktop = sentuh && lebarLayar < 600 && document.documentElement.clientWidth > lebarLayar * 1.5;
+    $('peringatan-desktop').hidden = !desktop || sessionStorage.getItem('tutupPeringatanDesktop') === '1';
+  }
+  try { cekModeDesktop(); window.addEventListener('resize', cekModeDesktop); } catch (e) {}
+  $('tutup-peringatan').addEventListener('click', function () {
+    $('peringatan-desktop').hidden = true;
+    try { sessionStorage.setItem('tutupPeringatanDesktop', '1'); } catch (e) {}
+  });
+
   // ---------- Navigasi layar ----------
   function tampilkanLayar(id) {
     document.querySelectorAll('.layar').forEach(function (l) { l.classList.toggle('aktif', l.id === id); });
