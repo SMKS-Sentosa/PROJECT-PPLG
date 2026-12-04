@@ -19,19 +19,12 @@
       <label>Nama lengkap
         <input id="in-nama" required maxlength="60" placeholder="Contoh: Andi Pratama">
       </label>
-      <div class="baris-2">
-        <label>Kelas
-          <select id="in-kelas" required></select>
-        </label>
-        <label>No. absen
-          <input id="in-absen" type="number" min="1" max="60" required placeholder="1">
-        </label>
-      </div>
+      <p class="kelas-tetap">Kelas: <b id="teks-kelas"></b></p>
       <div class="petunjuk">
         <strong>Petunjuk:</strong>
         <ol>
-          <li>Perhatikan <b>contoh tampilan</b> halaman web pada tab <b>Contoh Tampilan</b>.</li>
-          <li>Tulis kode HTML di kotak kode sehingga hasilnya <b>sama persis</b> dengan contoh.</li>
+          <li>Perhatikan <b>contoh tampilan</b> halaman web di bagian atas.</li>
+          <li>Tulis kode HTML di kotak kode (bagian bawah) sehingga hasilnya <b>sama persis</b> dengan contoh.</li>
           <li>Gunakan struktur HTML lengkap: <code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;body&gt;</code>. Judul tab: <b>Biodata Siswa</b>.</li>
           <li>Tekan <b>Lihat Hasil</b> untuk membandingkan kodemu dengan contoh.</li>
           <li>Jika sudah selesai, tekan <b>Kumpulkan</b>. Jawaban yang sudah dikumpulkan tidak bisa diubah.</li>
@@ -56,7 +49,7 @@
   </header>
 
   <main class="area-ujian">
-    <div class="panel">
+    <div class="panel" id="panel-soal">
       <div class="tab-bar">
         <button class="tab aktif" data-tab="contoh">Contoh Tampilan</button>
         <button class="tab" data-tab="hasil">Hasil Kode Saya</button>

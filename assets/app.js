@@ -20,10 +20,7 @@
   $('teks-judul').textContent = C.judul || 'Ujian HTML';
   $('teks-judul-2').textContent = C.judul || 'Ujian HTML';
   $('teks-mapel').textContent = C.mapel || '';
-  $('in-kelas').innerHTML = '<option value="">— Pilih kelas —</option>';
-  (C.daftarKelas || []).forEach(function (k) {
-    var o = document.createElement('option'); o.value = o.textContent = k; $('in-kelas').appendChild(o);
-  });
+  $('teks-kelas').textContent = C.kelas || 'X PPLG';
   $('gambar-contoh').src = $('tautan-contoh').href = C.gambarContoh || 'assets/contoh-tampilan.png';
   if (C.tombolRapikan === false) $('btn-rapikan').hidden = true;
 
@@ -53,7 +50,7 @@
   function mulaiUjian(draf) {
     siswa = draf.siswa;
     waktuMulai = draf.waktuMulai;
-    $('teks-identitas').textContent = siswa.nama + ' • ' + siswa.kelas + ' • No. ' + siswa.absen;
+    $('teks-identitas').textContent = siswa.nama + ' • ' + siswa.kelas;
     tampilkanLayar('layar-ujian');
     if (!editor) {
       editor = window.buatEditorHTML($('kode'));
@@ -86,7 +83,7 @@
   });
   $('btn-lihat').addEventListener('click', function () {
     bukaTab('hasil');
-    if (window.innerWidth <= 860) $('tab-hasil').scrollIntoView({ behavior: 'smooth' });
+    $('panel-soal').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   $('btn-rapikan').addEventListener('click', function () { editor.rapikanSemua(); });
 
@@ -96,8 +93,7 @@
     var draf = {
       siswa: {
         nama: $('in-nama').value.trim().replace(/\s+/g, ' '),
-        kelas: $('in-kelas').value,
-        absen: $('in-absen').value
+        kelas: C.kelas || 'X PPLG'
       },
       waktuMulai: new Date().toISOString(),
       kode: ''
@@ -123,7 +119,8 @@
   function kirim() {
     var btn = $('btn-kumpulkan');
     var data = {
-      nama: siswa.nama, kelas: siswa.kelas, absen: siswa.absen,
+      action: 'ujianHTML',
+      nama: siswa.nama, kelas: siswa.kelas,
       kode: editor.getValue(),
       waktuMulai: waktuMulai,
       waktuSelesai: new Date().toISOString()
@@ -137,7 +134,7 @@
     fetch(C.urlAppsScript, { method: 'POST', body: JSON.stringify(data), headers: { 'Content-Type': 'text/plain;charset=utf-8' } })
       .then(function (r) { return r.json(); })
       .then(function (hasil) {
-        if (!hasil || !hasil.ok) throw new Error((hasil && hasil.pesan) || 'Server menolak jawaban');
+        if (!hasil || !hasil.ok) throw new Error((hasil && (hasil.error || hasil.pesan)) || 'Server menolak jawaban');
         selesai(data, hasil);
       })
       .catch(function (err) { gagal(data, 'Jawaban gagal terkirim (' + err.message + '). Periksa koneksi internet lalu coba lagi.'); })
@@ -152,7 +149,7 @@
   }
 
   function unduh(data) {
-    var nama = (data.kelas + '_' + data.absen + '_' + data.nama).replace(/[^\w\- ]+/g, '').replace(/\s+/g, '_');
+    var nama = (data.kelas + '_' + data.nama).replace(/[^\w\- ]+/g, '').replace(/\s+/g, '_');
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([data.kode], { type: 'text/html' }));
     a.download = nama + '.html';
@@ -160,14 +157,14 @@
   }
 
   function selesai(data, hasil) {
-    var rekam = { nama: data.nama, kelas: data.kelas, absen: data.absen, nilai: hasil.nilai, rincian: hasil.rincian };
+    var rekam = { nama: data.nama, kelas: data.kelas, nilai: hasil.nilai, rincian: hasil.rincian };
     tulis(KUNCI_SELESAI, rekam);
     hapus(KUNCI_DRAF);
     tampilkanSelesai(rekam);
   }
 
   function tampilkanSelesai(r) {
-    $('teks-selesai').textContent = 'Terima kasih, ' + r.nama + ' (' + r.kelas + ', No. ' + r.absen + '). Jawabanmu sudah diterima.';
+    $('teks-selesai').textContent = 'Terima kasih, ' + r.nama + ' (' + r.kelas + '). Jawabanmu sudah diterima.';
     if (C.tampilkanNilai !== false && typeof r.nilai === 'number') {
       $('kotak-nilai').hidden = false;
       $('angka-nilai').textContent = r.nilai;

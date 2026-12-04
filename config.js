@@ -5,13 +5,12 @@ window.CONFIG_UJIAN = {
   judul: 'Ujian Sumatif HTML — Halaman Biodata',
   mapel: 'Produktif PPLG',
 
-  // URL Web App dari Google Apps Script (lihat README, langkah 2).
-  // Kosongkan ('') kalau belum dipasang: siswa tetap bisa mengerjakan,
-  // tapi jawaban hanya bisa diunduh, tidak terkirim ke Google Sheet.
-  urlAppsScript: '',
+  // URL Web App Apps Script — SAMA dengan yang dipakai MPI (js/cloud.js).
+  // Hasil ujian masuk ke tab "Ujian HTML" di Google Sheet yang sama.
+  urlAppsScript: 'https://script.google.com/macros/s/AKfycbwEqOfsTaFDzQypfbRzGOq5_FiHdo5mDoSher2qaVmQW2WcP0-Rv4a8OvUijo2IEMtd/exec',
 
-  // Daftar kelas yang bisa dipilih siswa.
-  daftarKelas: ['X PPLG 1', 'X PPLG 2', 'X PPLG 3'],
+  // Kelas peserta ujian (tidak perlu dipilih siswa).
+  kelas: 'X PPLG',
 
   // Tampilkan nilai ke siswa setelah mengumpulkan?
   tampilkanNilai: true,

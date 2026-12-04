@@ -28,43 +28,47 @@ Salah ketik kecil masih mendapat sebagian poin. `strong`/`b` dan `i`/`em` sama-s
 
 ## Cara memasang (sekali saja)
 
+Ujian ini memakai **Google Sheet dan Apps Script yang sama dengan MPI** (URL yang sama dengan `js/cloud.js` di repo MPI). Hasil ujian masuk ke tab baru **"Ujian HTML"**, jadi data MPI tidak tersentuh.
+
 ### 1. Aktifkan GitHub Pages
 
 Repo → **Settings → Pages** → Source: **Deploy from a branch**, branch **main**, folder **/ (root)** → **Save**.
 Setelah 1–2 menit, aplikasi bisa dibuka di `https://smks-sentosa.github.io/project-pplg/`.
 
-### 2. Siapkan Google Sheet + Apps Script
+### 2. Tambahkan ujian ke Apps Script MPI
 
-1. Buat Google Sheet baru, misalnya **"Nilai Ujian HTML"**.
-2. Buka menu **Ekstensi → Apps Script**.
-3. Hapus isi `Code.gs`, lalu salin seluruh isi [`apps-script/Code.gs`](apps-script/Code.gs) ke sana.
-4. Klik **+ → Skrip**, beri nama `Kunci`, lalu salin isi file **`Kunci.gs`** (kunci jawaban; file ini dibagikan terpisah dan **tidak** ada di repo karena repo ini publik).
-5. Klik **Simpan**. Untuk menguji, pilih fungsi `cobaPenilaian` lalu klik **Jalankan**. Log harus menampilkan nilai 100.
-6. Klik **Terapkan (Deploy) → Deployment baru**, jenis **Aplikasi web**:
-   - Jalankan sebagai: **Saya**
-   - Yang memiliki akses: **Siapa saja**
-7. Klik **Terapkan**, beri izin akses, lalu salin **URL aplikasi web** (berakhiran `/exec`).
+1. Buka Google Sheet MPI → **Ekstensi → Apps Script** (proyek yang sudah ada).
+2. Klik **+ → Skrip**, beri nama `UjianHTML`, lalu salin isi [`apps-script/UjianHTML.gs`](apps-script/UjianHTML.gs).
+3. Klik **+ → Skrip** lagi, beri nama `Kunci`, lalu salin isi file **`Kunci.gs`** (kunci jawaban; file ini dibagikan terpisah dan **tidak** ada di repo karena repo ini publik).
+4. Buka `Code.gs` MPI. Di **baris pertama** di dalam `function doPost(e) {`, tambahkan:
 
-### 3. Masukkan URL ke aplikasi
+   ```js
+   var hasilUjian = ujianHTML_tangani(e); if (hasilUjian) return hasilUjian;
+   ```
 
-Buka [`config.js`](config.js), tempel URL tadi di `urlAppsScript`, lalu commit. Di file yang sama bisa diatur juga:
+   Baris ini hanya menangani kiriman ujian HTML. Kiriman MPI tetap diproses seperti biasa.
+5. Klik **Simpan**. Untuk menguji, pilih fungsi `ujianHTML_coba` lalu klik **Jalankan**. Log harus menampilkan nilai 100.
+6. **Perbarui deployment tanpa mengganti URL:** klik **Terapkan → Kelola deployment** → ikon pensil (**Edit**) → Versi: **Versi baru** → **Terapkan**.
+   Jangan memilih "Deployment baru", karena itu akan membuat URL baru dan MPI ikut berubah alamat.
 
-- `daftarKelas`: pilihan kelas
+URL Apps Script sudah terisi di [`config.js`](config.js). Di file yang sama bisa diatur juga:
+
+- `kelas`: kelas peserta (bawaan **X PPLG**)
 - `tampilkanNilai`: tampilkan nilai ke siswa setelah mengumpulkan (`true`/`false`)
 - `tombolRapikan`: tampilkan tombol Rapikan (`true`/`false`)
 
 ## Saat ujian
 
-- Siswa membuka alamat GitHub Pages, mengisi nama, kelas, dan no. absen, lalu mulai.
-- Setiap jawaban yang dikumpulkan menjadi satu baris di lembar **Jawaban**, lengkap dengan nilai, rincian, durasi, catatan kesalahan, dan kodenya.
+- Siswa membuka alamat GitHub Pages, mengisi nama, lalu mulai. Contoh tampilan ada di atas, kotak kode di bawah.
+- Setiap jawaban yang dikumpulkan menjadi satu baris di tab **Ujian HTML**, lengkap dengan nilai, rincian, durasi, catatan kesalahan, dan kodenya.
 - Untuk menyiapkan perangkat yang sama bagi siswa berikutnya, buka alamatnya dengan tambahan `?reset` (misalnya `.../project-pplg/?reset`).
 
 ## Mengganti soal
 
 1. Buat halaman contoh baru (HTML).
 2. Ambil screenshot tampilannya dan simpan sebagai `assets/contoh-tampilan.png`.
-3. Ganti isi `KUNCI_HTML` di `Kunci.gs` (di Apps Script) dengan kode HTML contoh yang baru. Kalau judul tab berubah, ubah juga `JUDUL_HALAMAN` di `Code.gs`.
-4. Setelah mengubah Apps Script, buat **Deployment baru** atau perbarui deployment yang ada.
+3. Ganti isi `KUNCI_UJIAN_HTML` di `Kunci.gs` (di Apps Script) dengan kode HTML contoh yang baru. Kalau judul tab berubah, ubah juga `JUDUL_HALAMAN` di `UjianHTML.gs`.
+4. Setelah mengubah Apps Script, perbarui deployment yang ada (**Kelola deployment → Edit → Versi baru**).
 
 ## Struktur file
 
@@ -75,5 +79,5 @@ assets/app.js            alur ujian (masuk, simpan otomatis, kumpulkan)
 assets/editor.js         kotak kode (CodeMirror + tag otomatis + indentasi)
 assets/style.css         tampilan
 assets/contoh-tampilan.png  gambar soal
-apps-script/Code.gs      penilaian otomatis + simpan ke Google Sheet
+apps-script/UjianHTML.gs penilaian otomatis + simpan ke Google Sheet (tambahan untuk Apps Script MPI)
 ```
