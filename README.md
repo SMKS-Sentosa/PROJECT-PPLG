@@ -61,7 +61,7 @@ URL Apps Script sudah terisi di [`config.js`](config.js). Di file yang sama bisa
 
 - Siswa membuka alamat GitHub Pages, mengisi nama, lalu mulai. Contoh tampilan ada di atas, kotak kode di bawah.
 - Setiap jawaban yang dikumpulkan menjadi satu baris di tab **Ujian HTML**, lengkap dengan nilai, rincian, durasi, catatan kesalahan, dan kodenya.
-- Untuk menyiapkan perangkat yang sama bagi siswa berikutnya, buka alamatnya dengan tambahan `?reset` (misalnya `.../project-pplg/?reset`).
+- Untuk kembali ke halaman isi nama: tombol **Keluar** saat mengerjakan (kode dihapus), atau **Kembali ke halaman awal** setelah mengumpulkan. Bisa juga dengan membuka alamatnya ditambah `?reset`.
 
 ## Mengganti soal
 

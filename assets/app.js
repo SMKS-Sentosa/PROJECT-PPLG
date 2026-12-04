@@ -179,6 +179,24 @@
     tampilkanLayar('layar-selesai');
   }
 
+  // ---------- Kembali ke halaman isi nama ----------
+  function keHalamanAwal() {
+    hapus(KUNCI_DRAF); hapus(KUNCI_SELESAI);
+    siswa = null;
+    if (editor) editor.setValue('');
+    $('form-masuk').reset();
+    $('kotak-nilai').hidden = true;
+    tampilkanLayar('layar-masuk');
+    window.scrollTo(0, 0);
+  }
+  $('btn-keluar').addEventListener('click', function () {
+    dialog('Keluar dari ujian?', 'Kode yang sudah kamu tulis akan dihapus dan kamu kembali ke halaman isi nama.', [
+      { teks: 'Batal' },
+      { teks: 'Ya, keluar', kelas: 'merah', aksi: keHalamanAwal }
+    ]);
+  });
+  $('btn-awal').addEventListener('click', keHalamanAwal);
+
   // ---------- Saat halaman dibuka ----------
   var sudah = baca(KUNCI_SELESAI);
   var draf = baca(KUNCI_DRAF);
