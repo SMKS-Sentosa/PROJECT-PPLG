@@ -6,9 +6,87 @@
 <title>Ujian HTML — PPLG</title>
 <link rel="stylesheet" href="assets/vendor/codemirror/codemirror.css">
 <link rel="stylesheet" href="assets/vendor/codemirror/dracula.css">
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/style.css?v=5">
 </head>
 <body>
+
+<template id="tpl-petunjuk">
+  <div class="petunjuk">
+    <h3>Tujuan</h3>
+    <p>Buatlah halaman web <b>biodata</b> menggunakan HTML sehingga tampilannya <b>sama persis</b> dengan gambar pada tab <b>Contoh Tampilan</b>. Tulis kode HTML saja, tanpa CSS.</p>
+
+    <h3>Langkah pengerjaan</h3>
+    <ol>
+      <li>Isi <b>nama lengkap</b>, lalu tekan <b>Mulai Ujian</b>.</li>
+      <li>Amati gambar <b>Contoh Tampilan</b> di bagian atas sampai bawah (gulir di dalam kotaknya).</li>
+      <li>Di kotak kode bagian bawah, mulai dengan <b>struktur dasar HTML</b>: <code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code> berisi <code>&lt;title&gt;</code>, lalu <code>&lt;body&gt;</code>.</li>
+      <li>Isi <code>&lt;title&gt;</code> dengan teks <b>Biodata Siswa</b> (judul ini muncul di tab browser, tidak terlihat di gambar).</li>
+      <li>Tulis semua isi halaman di dalam <code>&lt;body&gt;</code>, urut dari atas ke bawah sesuai contoh.</li>
+      <li>Pilih tag yang tepat:
+        <ul>
+          <li>Judul paling besar di atas → <code>&lt;h1&gt;</code>; judul tiap bagian → <code>&lt;h2&gt;</code>.</li>
+          <li>Kalimat biasa → <code>&lt;p&gt;</code>.</li>
+          <li>Daftar bertanda titik (•) → <code>&lt;ul&gt;</code>; daftar bernomor (1, 2, 3) → <code>&lt;ol&gt;</code>; setiap barisnya → <code>&lt;li&gt;</code>.</li>
+          <li>Tulisan <b>tebal</b> → <code>&lt;strong&gt;</code>; <i>miring</i> → <code>&lt;i&gt;</code>; <u>bergaris bawah</u> → <code>&lt;u&gt;</code>.</li>
+        </ul>
+      </li>
+      <li>Ketik teks <b>persis sama</b> dengan contoh, termasuk huruf besar/kecil, tanda baca, dan angka.</li>
+      <li>Tekan <b>Lihat Hasil</b> untuk melihat tampilan kodemu, lalu bandingkan dengan tab <b>Contoh Tampilan</b>. Ulangi sampai sama.</li>
+      <li>Jika sudah yakin, tekan <b>Kumpulkan</b>. Jawaban yang sudah dikumpulkan <b>tidak bisa diubah</b>.</li>
+    </ol>
+
+    <h3>Tag yang digunakan</h3>
+    <table class="tabel-tag">
+      <thead><tr><th>Tag</th><th>Fungsi</th></tr></thead>
+      <tbody>
+        <tr><td><code>&lt;!DOCTYPE html&gt;</code></td><td>Menandai dokumen sebagai HTML5. Ditulis di baris paling atas, tidak perlu ditutup.</td></tr>
+        <tr><td><code>&lt;html&gt; … &lt;/html&gt;</code></td><td>Pembungkus seluruh isi halaman.</td></tr>
+        <tr><td><code>&lt;head&gt; … &lt;/head&gt;</code></td><td>Tempat informasi halaman (tidak tampil di layar).</td></tr>
+        <tr><td><code>&lt;title&gt; … &lt;/title&gt;</code></td><td>Judul halaman yang muncul di tab browser. Ditulis di dalam <code>&lt;head&gt;</code>.</td></tr>
+        <tr><td><code>&lt;body&gt; … &lt;/body&gt;</code></td><td>Tempat semua isi yang tampil di layar.</td></tr>
+        <tr><td><code>&lt;h1&gt; … &lt;/h1&gt;</code></td><td>Heading 1: judul utama, ukuran paling besar.</td></tr>
+        <tr><td><code>&lt;h2&gt; … &lt;/h2&gt;</code></td><td>Heading 2: judul bagian, lebih kecil dari h1.</td></tr>
+        <tr><td><code>&lt;p&gt; … &lt;/p&gt;</code></td><td>Paragraf (kalimat atau teks biasa).</td></tr>
+        <tr><td><code>&lt;ul&gt; … &lt;/ul&gt;</code></td><td><i>Unordered list</i>: daftar dengan tanda titik (•).</td></tr>
+        <tr><td><code>&lt;ol&gt; … &lt;/ol&gt;</code></td><td><i>Ordered list</i>: daftar bernomor (1, 2, 3, …).</td></tr>
+        <tr><td><code>&lt;li&gt; … &lt;/li&gt;</code></td><td><i>List item</i>: satu baris isi daftar, ditulis di dalam <code>&lt;ul&gt;</code> atau <code>&lt;ol&gt;</code>.</td></tr>
+        <tr><td><code>&lt;strong&gt; … &lt;/strong&gt;</code></td><td>Membuat teks <b>tebal</b> (penting).</td></tr>
+        <tr><td><code>&lt;i&gt; … &lt;/i&gt;</code></td><td>Membuat teks <i>miring</i>.</td></tr>
+        <tr><td><code>&lt;u&gt; … &lt;/u&gt;</code></td><td>Memberi <u>garis bawah</u> pada teks.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Aturan penulisan</h3>
+    <ul>
+      <li>Setiap tag pembuka harus ditutup, misalnya <code>&lt;p&gt;</code> ditutup dengan <code>&lt;/p&gt;</code> (kecuali <code>&lt;!DOCTYPE html&gt;</code>).</li>
+      <li>Tag di dalam tag lain harus ditutup lebih dulu, misalnya <code>&lt;li&gt;&lt;strong&gt;Nama:&lt;/strong&gt; Andi&lt;/li&gt;</code>.</li>
+      <li>Huruf tag ditulis kecil, misalnya <code>&lt;h1&gt;</code>, bukan <code>&lt;H1&gt;</code>.</li>
+      <li>Rapikan kode dengan menjorokkan (indentasi) isi tag supaya mudah dibaca.</li>
+    </ul>
+
+    <h3>Bantuan di kotak kode</h3>
+    <ul>
+      <li>Saat kamu mengetik tag pembuka, misalnya <code>&lt;p&gt;</code>, tag penutup <code>&lt;/p&gt;</code> muncul otomatis.</li>
+      <li><b>Enter</b> dan <b>Tab</b> otomatis menjorokkan baris 4 spasi. <b>Shift+Tab</b> memundurkannya.</li>
+      <li>Tombol <b>Rapikan</b> merapikan indentasi seluruh kode.</li>
+      <li>Kode tersimpan otomatis di perangkat ini. Jika halaman tertutup, buka lagi dan lanjutkan.</li>
+    </ul>
+
+    <h3>Aspek penilaian</h3>
+    <table class="tabel-tag">
+      <tbody>
+        <tr><td>Struktur dasar HTML (doctype, html, head, title, body)</td><td>20</td></tr>
+        <tr><td>Heading (h1, h2)</td><td>15</td></tr>
+        <tr><td>Paragraf (p)</td><td>10</td></tr>
+        <tr><td>Jenis list (ul / ol)</td><td>10</td></tr>
+        <tr><td>Isi list (li)</td><td>20</td></tr>
+        <tr><td>Format teks (strong, i, u)</td><td>15</td></tr>
+        <tr><td>Penulisan tag (semua tag ditutup dengan benar)</td><td>10</td></tr>
+        <tr><th>Total</th><th>100</th></tr>
+      </tbody>
+    </table>
+  </div>
+</template>
 
 <!-- ============ 1. LAYAR MASUK ============ -->
 <section id="layar-masuk" class="layar aktif">
@@ -21,16 +99,7 @@
         <input id="in-nama" required maxlength="60" placeholder="Contoh: Andi Pratama">
       </label>
       <p class="kelas-tetap">Kelas: <b id="teks-kelas"></b></p>
-      <div class="petunjuk">
-        <strong>Petunjuk:</strong>
-        <ol>
-          <li>Perhatikan <b>contoh tampilan</b> halaman web di bagian atas.</li>
-          <li>Tulis kode HTML di kotak kode (bagian bawah) sehingga hasilnya <b>sama persis</b> dengan contoh.</li>
-          <li>Gunakan struktur HTML lengkap: <code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;body&gt;</code>. Judul tab: <b>Biodata Siswa</b>.</li>
-          <li>Tekan <b>Lihat Hasil</b> untuk membandingkan kodemu dengan contoh.</li>
-          <li>Jika sudah selesai, tekan <b>Kumpulkan</b>. Jawaban yang sudah dikumpulkan tidak bisa diubah.</li>
-        </ol>
-      </div>
+      <div id="slot-petunjuk-masuk"></div>
       <button type="submit" class="tombol utama besar">Mulai Ujian</button>
     </form>
   </div>
@@ -55,10 +124,12 @@
       <div class="tab-bar">
         <button class="tab aktif" data-tab="contoh">Contoh Tampilan</button>
         <button class="tab" data-tab="hasil">Hasil Kode Saya</button>
+        <button class="tab" data-tab="petunjuk">Petunjuk</button>
       </div>
       <div class="isi-tab aktif" id="tab-contoh">
         <a id="tautan-contoh" target="_blank" title="Buka gambar ukuran penuh"><img id="gambar-contoh" alt="Contoh tampilan halaman biodata yang harus ditiru"></a>
       </div>
+      <div class="isi-tab" id="tab-petunjuk"></div>
       <div class="isi-tab" id="tab-hasil">
         <iframe id="frame-hasil" sandbox title="Hasil kode"></iframe>
       </div>
@@ -108,7 +179,7 @@
     el.hidden = false;
   }, true);
 </script>
-<script src="config.js?v=4"></script>
+<script src="config.js?v=5"></script>
 <script src="assets/vendor/codemirror/codemirror.js"></script>
 <script src="assets/vendor/codemirror/xml.js"></script>
 <script src="assets/vendor/codemirror/javascript.js"></script>
@@ -116,7 +187,7 @@
 <script src="assets/vendor/codemirror/htmlmixed.js"></script>
 <script src="assets/vendor/codemirror/xml-fold.js"></script>
 <script src="assets/vendor/codemirror/matchtags.js"></script>
-<script src="assets/editor.js?v=4"></script>
-<script src="assets/app.js?v=4"></script>
+<script src="assets/editor.js?v=5"></script>
+<script src="assets/app.js?v=5"></script>
 </body>
 </html>

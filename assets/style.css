@@ -26,9 +26,21 @@ form input, form select {
 }
 form input:focus, form select:focus { outline: 2px solid #2563eb; border-color: transparent; }
 .kelas-tetap { margin: 0 0 14px; font-size: .95rem; }
-.petunjuk { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; font-size: .9rem; margin: 6px 0 18px; }
-.petunjuk ol { margin: 6px 0 0; padding-left: 20px; }
+.kartu-masuk { max-width: 760px; }
+.petunjuk { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 4px 16px 14px; font-size: .92rem; line-height: 1.55; margin: 6px 0 18px; }
+.petunjuk h3 { font-size: 1rem; margin: 16px 0 6px; color: #1e3a8a; }
+.petunjuk p { margin: 0; }
+.petunjuk ol, .petunjuk ul { margin: 4px 0 0; padding-left: 22px; }
 .petunjuk li { margin-bottom: 4px; }
+.petunjuk li ul { margin-top: 4px; }
+.tabel-tag { width: 100%; border-collapse: collapse; margin-top: 6px; background: #fff; }
+.tabel-tag th, .tabel-tag td { border: 1px solid #e2e8f0; padding: 6px 8px; text-align: left; vertical-align: top; }
+.tabel-tag thead th { background: #e0e7ff; }
+.tabel-tag td:first-child { white-space: nowrap; }
+.tabel-tag tbody td:last-child:not(:first-child) { white-space: normal; }
+#tab-petunjuk .petunjuk { margin: 0; border: 0; border-radius: 0; }
+.tab-bar { overflow-x: auto; }
+@media (max-width: 560px) { .tabel-tag td:first-child { white-space: normal; } }
 
 /* ---------- Tombol ---------- */
 .tombol {

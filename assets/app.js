@@ -24,6 +24,11 @@
   $('gambar-contoh').src = $('tautan-contoh').href = C.gambarContoh || 'assets/contoh-tampilan.png';
   if (C.tombolRapikan === false) $('btn-rapikan').hidden = true;
 
+  // ---------- Petunjuk (dipakai di halaman isi nama dan tab Petunjuk) ----------
+  ['slot-petunjuk-masuk', 'tab-petunjuk'].forEach(function (id) {
+    $(id).appendChild(document.importNode($('tpl-petunjuk').content, true));
+  });
+
   // ---------- Navigasi layar ----------
   function tampilkanLayar(id) {
     document.querySelectorAll('.layar').forEach(function (l) { l.classList.toggle('aktif', l.id === id); });
@@ -88,8 +93,7 @@
   // ---------- Tab contoh / hasil ----------
   function bukaTab(nama) {
     document.querySelectorAll('.tab').forEach(function (t) { t.classList.toggle('aktif', t.dataset.tab === nama); });
-    $('tab-contoh').classList.toggle('aktif', nama === 'contoh');
-    $('tab-hasil').classList.toggle('aktif', nama === 'hasil');
+    ['contoh', 'hasil', 'petunjuk'].forEach(function (t) { $('tab-' + t).classList.toggle('aktif', nama === t); });
     if (nama === 'hasil') $('frame-hasil').srcdoc = editor ? editor.getValue() : '';
   }
   document.querySelectorAll('.tab').forEach(function (t) {
