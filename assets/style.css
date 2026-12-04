@@ -8,7 +8,7 @@
   --bayang: 0 1px 2px rgba(15,23,42,.06), 0 6px 20px rgba(15,23,42,.06);
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; touch-action: manipulation; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0; color: var(--teks); background: var(--latar);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.5;
@@ -195,9 +195,10 @@ details li { margin-bottom: 4px; }
   .area-soal[data-mode="bandingkan"] { grid-template-columns: 1fr; }
   .area-soal[data-mode="bandingkan"] .gulir { height: 40vh; }
 }
-@media (max-width: 860px) {
-  /* Huruf >= 16px agar browser HP (terutama iPhone) tidak memperbesar halaman saat kotak kode disentuh */
-  .panel-kode .CodeMirror, #kode, .isian input { font-size: 16px !important; }
+/* Perangkat layar sentuh (HP & tablet, termasuk iPad): huruf >= 16px agar browser
+   tidak memperbesar halaman saat kotak kode/isian disentuh */
+@media (max-width: 860px), (pointer: coarse) {
+  .panel-kode .CodeMirror, .CodeMirror textarea, #kode, .isian input, input, textarea, select { font-size: 16px !important; }
 }
 @media (max-width: 640px) {
   .bar-baris { flex-wrap: wrap; gap: 6px 8px; padding: 6px 12px; }
@@ -228,3 +229,5 @@ details li { margin-bottom: 4px; }
 .kolom-ganti b:first-child { color: #15803d; }
 .kolom-tetap b:first-child { color: #1d4ed8; }
 @media (max-width: 640px) { .dua-kolom { grid-template-columns: 1fr; } }
+
+.versi { text-align: center; font-size: .72rem; color: #94a3b8; margin: 0; }
