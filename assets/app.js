@@ -53,12 +53,26 @@
     $('teks-identitas').textContent = siswa.nama + ' • ' + siswa.kelas;
     tampilkanLayar('layar-ujian');
     if (!editor) {
-      editor = window.buatEditorHTML($('kode'));
+      try { editor = window.buatEditorHTML($('kode')); }
+      catch (e) { editor = editorSederhana($('kode')); }
       editor.on('change', simpanNanti);
     }
     editor.setValue(draf.kode || '');
     editor.refresh();
     editor.focus();
+  }
+
+  // Cadangan bila pustaka editor gagal dimuat: kotak teks biasa (ujian tetap bisa jalan)
+  function editorSederhana(ta) {
+    ta.style.cssText = 'width:100%;height:65vh;border:0;padding:12px;font:15px/1.5 monospace;background:#282a36;color:#f8f8f2;resize:vertical;';
+    ta.spellcheck = false;
+    return {
+      getValue: function () { return ta.value; },
+      setValue: function (v) { ta.value = v; },
+      on: function (ev, fn) { if (ev === 'change') ta.addEventListener('input', fn); },
+      refresh: function () {}, focus: function () { ta.focus(); },
+      rapikanSemua: function () {}
+    };
   }
 
   var timerSimpan = null;

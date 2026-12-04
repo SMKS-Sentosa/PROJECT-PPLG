@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ujian HTML — PPLG</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/vendor/codemirror/codemirror.css">
+<link rel="stylesheet" href="assets/vendor/codemirror/dracula.css">
+<link rel="stylesheet" href="assets/style.css?v=4">
 </head>
 <body>
 
@@ -15,7 +15,8 @@
   <div class="kartu-masuk">
     <p class="mapel" id="teks-mapel"></p>
     <h1 id="teks-judul"></h1>
-    <form id="form-masuk" autocomplete="off">
+    <p id="pesan-error" class="pesan-error" hidden></p>
+    <form id="form-masuk" autocomplete="off" action="#" onsubmit="return false">
       <label>Nama lengkap
         <input id="in-nama" required maxlength="60" placeholder="Contoh: Andi Pratama">
       </label>
@@ -99,15 +100,23 @@
   </div>
 </div>
 
-<script src="config.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/css/css.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/htmlmixed/htmlmixed.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/xml-fold.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchtags.min.js"></script>
-<script src="assets/editor.js"></script>
-<script src="assets/app.js"></script>
+<script>
+  // Tampilkan pesan bila ada skrip yang gagal, supaya mudah dicari penyebabnya
+  window.addEventListener('error', function (e) {
+    var el = document.getElementById('pesan-error');
+    el.textContent = 'Terjadi kesalahan: ' + (e.message || 'file gagal dimuat') + '. Coba muat ulang halaman (Ctrl+F5).';
+    el.hidden = false;
+  }, true);
+</script>
+<script src="config.js?v=4"></script>
+<script src="assets/vendor/codemirror/codemirror.js"></script>
+<script src="assets/vendor/codemirror/xml.js"></script>
+<script src="assets/vendor/codemirror/javascript.js"></script>
+<script src="assets/vendor/codemirror/css.js"></script>
+<script src="assets/vendor/codemirror/htmlmixed.js"></script>
+<script src="assets/vendor/codemirror/xml-fold.js"></script>
+<script src="assets/vendor/codemirror/matchtags.js"></script>
+<script src="assets/editor.js?v=4"></script>
+<script src="assets/app.js?v=4"></script>
 </body>
 </html>

@@ -77,6 +77,7 @@ index.html               halaman ujian
 config.js                pengaturan ujian
 assets/app.js            alur ujian (masuk, simpan otomatis, kumpulkan)
 assets/editor.js         kotak kode (CodeMirror + tag otomatis + indentasi)
+assets/vendor/codemirror pustaka CodeMirror 5 (disimpan di repo agar tidak bergantung CDN)
 assets/style.css         tampilan
 assets/contoh-tampilan.png  gambar soal
 apps-script/UjianHTML.gs penilaian otomatis + simpan ke Google Sheet (tambahan untuk Apps Script MPI)

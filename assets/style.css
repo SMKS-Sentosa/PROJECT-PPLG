@@ -108,3 +108,5 @@ form input:focus, form select:focus { outline: 2px solid #2563eb; border-color: 
 .dialog h2 { margin: 0 0 8px; font-size: 1.15rem; }
 .dialog p { margin: 0 0 18px; color: #334155; line-height: 1.5; }
 .aksi-dialog { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+
+.pesan-error { background: #fee2e2; color: #991b1b; border-radius: 8px; padding: 10px 12px; font-size: .9rem; margin: 0 0 14px; }
