@@ -12,6 +12,9 @@ window.CONFIG_UJIAN = {
   // Kelas peserta ujian (tidak perlu dipilih siswa).
   kelas: 'X PPLG',
 
+  // Kriteria Ketuntasan Minimal (dipakai di Mode Guru).
+  kkm: 75,
+
   // Tampilkan nilai akhir ke siswa setelah mengumpulkan? (rincian indikator tidak pernah ditampilkan)
   tampilkanNilai: true,
 

@@ -12,6 +12,9 @@
  *  kiriman MPI lain tetap diproses seperti biasa.
  *  Hasil ujian masuk ke lembar (tab) "Ujian HTML".
  *
+ *  MODE GURU (guru.html) mengambil rekap nilai dengan action
+ *  "ujianHTML_rekap" dan kunci guru KUNCI_GURU_UJIAN_HTML (di Kunci.gs).
+ *
  *  PENILAIAN BERBASIS INDIKATOR
  *  Indikator disusun otomatis dari kunci jawaban (KUNCI_UJIAN_HTML):
  *  tiap heading, paragraf, list, dan format teks pada kunci menjadi
@@ -24,8 +27,10 @@
 function ujianHTML_tangani(e) {
   var data;
   try { data = JSON.parse(e.postData.contents); } catch (x) { return null; }
-  if (!data || data.action !== 'ujianHTML') return null;
-  return UJIAN_HTML.simpan(data);
+  if (!data) return null;
+  if (data.action === 'ujianHTML') return UJIAN_HTML.simpan(data);
+  if (data.action === 'ujianHTML_rekap') return UJIAN_HTML.rekap(data);
+  return null;
 }
 
 /** Jalankan dari editor Apps Script: menilai kunci terhadap dirinya sendiri (harus 100). */
@@ -84,6 +89,47 @@ var UJIAN_HTML = (function () {
       return balasJSON({ ok: false, error: String(err && err.message || err) });
     } finally {
       try { lock.releaseLock(); } catch (x) {}
+    }
+  }
+
+  // ---------------------------------------------------------------
+  //  Mode guru: rekap nilai (butuh kunci guru)
+  // ---------------------------------------------------------------
+  function rekap(data) {
+    try {
+      var kunciGuru = typeof KUNCI_GURU_UJIAN_HTML === 'undefined' ? '' : String(KUNCI_GURU_UJIAN_HTML);
+      if (!kunciGuru || String(data.kunci || '') !== kunciGuru) {
+        Utilities.sleep(1500);   // perlambat tebakan kunci
+        return balasJSON({ ok: false, error: 'Kunci guru salah' });
+      }
+      var ss = SpreadsheetApp.getActiveSpreadsheet();
+      var lembar = ss.getSheetByName(NAMA_LEMBAR);
+      var baris = lembar && lembar.getLastRow() > 1
+        ? lembar.getRange(2, 1, lembar.getLastRow() - 1, lembar.getLastColumn()).getValues() : [];
+      var nA = ASPEK.length;
+      var rows = baris.map(function (r) {
+        var aspek = {};
+        ASPEK.forEach(function (a, i) { aspek[a.id] = Number(r[4 + i]) || 0; });
+        var indikator = {};
+        String(r[5 + nA] || '').split(';').forEach(function (x) {
+          var m = x.trim().match(/^([A-Z]\d+)\s+([\d.]+)\/([\d.]+)$/);
+          if (m) indikator[m[1]] = Number(m[2]);
+        });
+        var kode = String(r[7 + nA] || '');
+        if (kode.charAt(0) === "'") kode = kode.slice(1);
+        return {
+          waktu: Object.prototype.toString.call(r[0]) === '[object Date]' ? r[0].toISOString() : String(r[0]),
+          nama: String(r[1]), kelas: String(r[2]), nilai: Number(r[3]) || 0,
+          aspek: aspek, durasi: r[4 + nA] === '' ? null : Number(r[4 + nA]),
+          indikator: indikator, catatan: String(r[6 + nA] || ''), kode: kode
+        };
+      });
+      return balasJSON({
+        ok: true, rows: rows, sheet: ss.getUrl(),
+        aspek: ASPEK, indikator: daftarIndikator(KUNCI_UJIAN_HTML)
+      });
+    } catch (err) {
+      return balasJSON({ ok: false, error: String(err && err.message || err) });
     }
   }
 
@@ -416,7 +462,7 @@ var UJIAN_HTML = (function () {
   function daftarIndikator(kodeKunci) {
     return siapkanKunci(kodeKunci).indikator.map(function (d) {
       var a = ASPEK.filter(function (x) { return x.id === d.aspek; })[0];
-      return { kode: d.kode, aspek: a.nama, deskripsi: d.deskripsi, maks: d.maks };
+      return { kode: d.kode, aspekId: a.id, aspek: a.nama, deskripsi: d.deskripsi, maks: d.maks };
     });
   }
 
@@ -463,5 +509,5 @@ var UJIAN_HTML = (function () {
     };
   }
 
-  return { simpan: simpan, nilaiKode: nilaiKode, daftarIndikator: daftarIndikator };
+  return { simpan: simpan, rekap: rekap, nilaiKode: nilaiKode, daftarIndikator: daftarIndikator };
 })();

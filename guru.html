@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mode Guru — Rekap Ujian HTML</title>
+<link rel="stylesheet" href="assets/style.css?v=8">
+<link rel="stylesheet" href="assets/guru.css?v=8">
+</head>
+<body>
+
+<header class="hero hero-guru">
+  <div class="hero-isi lebar">
+    <p class="hero-mapel">Mode Guru</p>
+    <h1>Rekap Nilai Ujian HTML</h1>
+    <p class="hero-sub" id="sub-judul">Masukkan kunci guru untuk melihat nilai siswa.</p>
+  </div>
+</header>
+
+<!-- ============ MASUK ============ -->
+<main class="wadah sempit-atas" id="layar-kunci">
+  <section class="kartu">
+    <h2 class="judul-bagian"><span class="nomor biru">🔑</span> Masuk Mode Guru</h2>
+    <form id="form-kunci" action="#" onsubmit="return false">
+      <label class="isian">Kunci guru
+        <input id="in-kunci" type="password" required autocomplete="off" placeholder="Kunci dari file Kunci.gs">
+      </label>
+      <p class="pesan-error" id="pesan-kunci" hidden></p>
+      <button class="tombol utama besar" type="submit" id="btn-masuk">Lihat Rekap</button>
+    </form>
+    <p class="keterangan kecil-atas">Kunci guru diatur di file <code>Kunci.gs</code> pada Apps Script (<code>KUNCI_GURU_UJIAN_HTML</code>). Halaman ujian siswa: <a href="./">buka</a>.</p>
+  </section>
+</main>
+
+<!-- ============ REKAP ============ -->
+<main class="wadah lebar" id="layar-rekap" hidden>
+  <section class="kartu alat">
+    <div class="alat-kiri">
+      <input id="in-cari" type="search" placeholder="🔍 Cari nama siswa…">
+      <label class="saklar"><input type="checkbox" id="cek-terakhir" checked> Hanya kiriman terakhir tiap siswa</label>
+    </div>
+    <div class="alat-kanan">
+      <label class="saklar"><input type="checkbox" id="cek-otomatis"> Perbarui tiap 1 menit</label>
+      <button class="tombol garis" id="btn-segar">↻ Perbarui</button>
+      <a class="tombol garis" id="tautan-sheet" target="_blank" rel="noopener" hidden>📊 Google Sheet</a>
+      <button class="tombol hijau" id="btn-csv">⬇ Unduh CSV</button>
+      <button class="tombol garis" id="btn-keluar-guru">Keluar</button>
+    </div>
+    <p class="status-ambil" id="status-ambil"></p>
+  </section>
+
+  <section class="grid-stat" id="grid-stat"></section>
+
+  <section class="kartu">
+    <h2 class="judul-bagian"><span class="nomor oranye">📈</span> Sebaran nilai</h2>
+    <div class="sebaran" id="sebaran"></div>
+  </section>
+
+  <section class="kartu tanpa-isi">
+    <div class="kepala-bagian dalam">
+      <h2 class="judul-bagian"><span class="nomor biru">📋</span> Daftar nilai siswa</h2>
+      <span class="keterangan">Klik baris untuk melihat rincian indikator dan kode siswa.</span>
+    </div>
+    <div class="gulir-tabel">
+      <table class="tabel-rekap" id="tabel-rekap">
+        <thead><tr id="kepala-tabel"></tr></thead>
+        <tbody id="isi-tabel"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="kartu">
+    <h2 class="judul-bagian"><span class="nomor ungu">🎯</span> Ketercapaian indikator</h2>
+    <p class="keterangan">Rata-rata ketercapaian tiap indikator (kiriman yang tampil di tabel). Diurutkan dari yang paling sulit.</p>
+    <div id="analisis"></div>
+  </section>
+</main>
+
+<!-- ============ DETAIL SISWA ============ -->
+<div class="latar-dialog" id="detail" hidden>
+  <div class="dialog dialog-detail">
+    <div class="kepala-detail">
+      <div>
+        <h2 id="detail-nama"></h2>
+        <div class="keterangan" id="detail-info"></div>
+      </div>
+      <div class="detail-nilai" id="detail-nilai"></div>
+      <button class="tombol garis tutup" id="btn-tutup-detail" aria-label="Tutup">✕</button>
+    </div>
+    <div class="isi-detail">
+      <div class="kolom-detail">
+        <h3>Skor per aspek</h3>
+        <div id="detail-aspek"></div>
+        <h3>Indikator</h3>
+        <table class="tabel-indikator" id="detail-indikator"></table>
+      </div>
+      <div class="kolom-detail">
+        <div class="tab-bar">
+          <button class="tab aktif" data-dtab="hasil">👁️ Tampilan siswa</button>
+          <button class="tab" data-dtab="kode">⌨️ Kode</button>
+          <button class="tab" data-dtab="contoh">🖼️ Contoh</button>
+        </div>
+        <div class="bingkai-detail">
+          <iframe id="detail-frame" sandbox title="Tampilan kode siswa"></iframe>
+          <pre id="detail-kode" hidden></pre>
+          <div id="detail-contoh" hidden><img id="detail-gambar" alt="Contoh tampilan"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="config.js?v=8"></script>
+<script src="assets/guru.js?v=8"></script>
+</body>
+</html>

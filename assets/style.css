@@ -1,3 +1,4 @@
+[hidden] { display: none !important; }
 :root {
   --biru: #2563eb; --biru-muda: #dbeafe;
   --hijau: #16a34a; --hijau-muda: #dcfce7;
@@ -206,3 +207,6 @@ details li { margin-bottom: 4px; }
   #gambar-contoh { width: 620px; max-width: none; }
   .kartu { padding: 16px 14px; }
 }
+.tautan-guru { text-align: center; margin: 0; font-size: .85rem; }
+.tautan-guru a { color: var(--redup); text-decoration: none; }
+.tautan-guru a:hover { color: var(--biru); }

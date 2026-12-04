@@ -15,6 +15,18 @@ Materi yang diujikan: struktur dasar HTML, heading (`h1`, `h2`), paragraf (`p`),
 - Penilaian otomatis (nilai 0–100) berbasis indikator. Rincian dan catatan kesalahan hanya tercatat untuk guru di Google Sheet.
 - Kalau internet bermasalah saat mengumpulkan, siswa bisa mengunduh jawabannya sebagai file `.html`.
 
+## Mode Guru
+
+Buka **`guru.html`** (misalnya `https://smks-sentosa.github.io/project-pplg/guru.html`, atau lewat tautan 🔒 Mode Guru di bawah halaman siswa), lalu masukkan **kunci guru**. Kunci ini diatur di `Kunci.gs` pada Apps Script (`KUNCI_GURU_UJIAN_HTML`) dan tidak tersimpan di repo.
+
+Isi Mode Guru:
+- **Ringkasan:** jumlah siswa, rata-rata, nilai tertinggi/terendah, jumlah tuntas (KKM diatur di `config.js`, bawaan 75).
+- **Sebaran nilai** dalam 5 rentang.
+- **Daftar nilai:** skor aspek A–G, durasi, dan nilai (hijau = tuntas). Bisa dicari, diurutkan per kolom, dan diatur hanya kiriman terakhir tiap siswa atau semua kiriman.
+- **Rincian siswa** (klik baris): skor per aspek dan per indikator, tampilan halaman buatan siswa, kode siswa, dan gambar contoh.
+- **Ketercapaian indikator:** persentase rata-rata tiap indikator, diurutkan dari yang paling sulit, untuk bahan remedial.
+- **Unduh CSV** (rapi di Excel), tautan ke Google Sheet, dan perbarui otomatis tiap 1 menit selama ujian.
+
 ## Indikator penilaian (khusus guru)
 
 Penilaian otomatis berbasis **27 indikator** yang disusun dari kunci jawaban. Siswa **tidak** melihat indikator, aspek, maupun rincian skor; siswa hanya melihat nilai akhir (bisa dimatikan lewat `tampilkanNilai` di `config.js`). Rincian per aspek dan per indikator tercatat di Google Sheet, tab **Ujian HTML**.
@@ -77,7 +89,7 @@ Setelah 1–2 menit, aplikasi bisa dibuka di `https://smks-sentosa.github.io/pro
 
 1. Buka Google Sheet MPI → **Ekstensi → Apps Script** (proyek yang sudah ada).
 2. Klik **+ → Skrip**, beri nama `UjianHTML`, lalu salin isi [`apps-script/UjianHTML.gs`](apps-script/UjianHTML.gs).
-3. Klik **+ → Skrip** lagi, beri nama `Kunci`, lalu salin isi file **`Kunci.gs`** (kunci jawaban; file ini dibagikan terpisah dan **tidak** ada di repo karena repo ini publik).
+3. Klik **+ → Skrip** lagi, beri nama `Kunci`, lalu salin isi file **`Kunci.gs`**. File ini berisi kunci jawaban dan kunci guru, dibagikan terpisah, dan **tidak** ada di repo karena repo ini publik.
 4. Buka `Code.gs` MPI. Di **baris pertama** di dalam `function doPost(e) {`, tambahkan:
 
    ```js
@@ -116,6 +128,8 @@ config.js                pengaturan ujian
 assets/app.js            alur ujian (masuk, simpan otomatis, kumpulkan)
 assets/editor.js         kotak kode (CodeMirror + tag otomatis + indentasi)
 assets/vendor/codemirror pustaka CodeMirror 5 (disimpan di repo agar tidak bergantung CDN)
+guru.html                Mode Guru (rekap nilai)
+assets/guru.js, guru.css logika & tampilan Mode Guru
 assets/style.css         tampilan
 assets/contoh-tampilan.png  gambar soal
 apps-script/UjianHTML.gs penilaian otomatis + simpan ke Google Sheet (tambahan untuk Apps Script MPI)
