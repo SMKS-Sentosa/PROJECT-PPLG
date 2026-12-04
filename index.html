@@ -6,9 +6,35 @@
 <title>Ujian HTML — PPLG</title>
 <link rel="stylesheet" href="assets/vendor/codemirror/codemirror.css">
 <link rel="stylesheet" href="assets/vendor/codemirror/dracula.css">
-<link rel="stylesheet" href="assets/style.css?v=8">
+<link rel="stylesheet" href="assets/style.css?v=9">
 </head>
 <body>
+
+<template id="tpl-pribadi">
+  <div class="kotak-pribadi">
+    <div class="kotak-pribadi-judul">🪪 Gunakan data pribadimu!</div>
+    <p>Gambar contoh memakai data <b>Andi Pratama</b>. Tulis halaman yang <b>sama bentuknya</b>, tetapi <b>ganti semua informasinya dengan data dirimu sendiri</b>.</p>
+    <div class="dua-kolom">
+      <div class="kolom-ganti">
+        <b>✏️ Ganti dengan datamu</b>
+        <ul>
+          <li>Isi Data Diri: nama, nama panggilan, kelas, tempat &amp; tanggal lahir, jenis kelamin, agama, alamat</li>
+          <li>Hobi, keahlian, dan riwayat pendidikanmu</li>
+          <li>Kalimat pembuka dan cita-citamu</li>
+        </ul>
+      </div>
+      <div class="kolom-tetap">
+        <b>🔒 Tetap sama seperti contoh</b>
+        <ul>
+          <li>Judul halaman, judul tab (<code>&lt;title&gt;</code>), dan judul tiap bagian</li>
+          <li>Label Data Diri (<i>Nama Lengkap:</i>, <i>Kelas:</i>, …) dicetak tebal</li>
+          <li>Jenis list (bertitik / bernomor) dan <b>jumlah item</b> tiap list</li>
+          <li>Letak format teks: ada teks <b>tebal</b>, <i>miring</i>, dan <u>bergaris bawah</u> di bagian yang sama dengan contoh</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</template>
 
 <!-- ======================================================
      1. HALAMAN MASUK
@@ -18,7 +44,7 @@
     <div class="hero-isi">
       <p class="hero-mapel" id="teks-mapel"></p>
       <h1 id="teks-judul"></h1>
-      <p class="hero-sub">Tiru tampilan halaman biodata dengan menulis kode HTML. Nilai dihitung otomatis.</p>
+      <p class="hero-sub">Buat halaman biodata <b>dirimu sendiri</b> dengan HTML, mengikuti bentuk contoh. Nilai dihitung otomatis.</p>
       <div class="chip-baris">
         <span class="chip">🏷️ 14 tag HTML</span>
         <span class="chip">⚡ Tag penutup otomatis</span>
@@ -35,6 +61,7 @@
     <section class="kartu">
       <h2 class="judul-bagian"><span class="nomor biru">1</span> Petunjuk pengerjaan</h2>
       <ol class="langkah-grid" id="langkah-masuk"></ol>
+      <div class="slot-pribadi"></div>
     </section>
 
     <!-- Form nama -->
@@ -96,6 +123,7 @@
       </div>
       <div id="isi-petunjuk">
         <p class="keterangan">Klik kartu langkah untuk mencentangnya sebagai pengingat. Isi <code>&lt;title&gt;</code> dengan <b>Biodata Siswa</b> (tidak terlihat di gambar).</p>
+        <div class="slot-pribadi"></div>
         <ol class="langkah-grid" id="langkah-ujian"></ol>
         <div class="lipatan">
           <details>
@@ -104,7 +132,8 @@
               <li>Setiap tag pembuka harus ditutup, misalnya <code>&lt;p&gt;</code> dengan <code>&lt;/p&gt;</code> (kecuali <code>&lt;!DOCTYPE html&gt;</code>).</li>
               <li>Tag di dalam tag lain ditutup lebih dulu, misalnya <code>&lt;p&gt;&lt;u&gt;teks&lt;/u&gt;&lt;/p&gt;</code>.</li>
               <li>Huruf tag ditulis kecil: <code>&lt;h1&gt;</code>, bukan <code>&lt;H1&gt;</code>.</li>
-              <li>Ketik teks persis sama dengan contoh, termasuk huruf besar/kecil dan tanda baca.</li>
+              <li>Judul bagian dan label Data Diri ditulis persis sama dengan contoh, termasuk huruf besar/kecil dan titik dua.</li>
+              <li>Isi data diganti dengan data pribadimu; jumlah item tiap list tetap sama dengan contoh.</li>
               <li>Tulis HTML saja, tanpa CSS.</li>
             </ul>
           </details>
@@ -134,7 +163,7 @@
       </div>
       <div class="area-soal" data-mode="contoh" id="area-soal">
         <figure class="bingkai bingkai-contoh">
-          <figcaption>Contoh tampilan <a id="tautan-contoh" target="_blank">buka ukuran penuh ↗</a></figcaption>
+          <figcaption>Contoh tampilan (data Andi, ganti dengan datamu) <a id="tautan-contoh" target="_blank">buka ukuran penuh ↗</a></figcaption>
           <div class="gulir" id="gulir-contoh"><img id="gambar-contoh" alt="Contoh tampilan halaman biodata yang harus ditiru"></div>
         </figure>
         <figure class="bingkai bingkai-hasil">
@@ -201,7 +230,7 @@
     el.hidden = false;
   }, true);
 </script>
-<script src="config.js?v=8"></script>
+<script src="config.js?v=9"></script>
 <script src="assets/vendor/codemirror/codemirror.js"></script>
 <script src="assets/vendor/codemirror/xml.js"></script>
 <script src="assets/vendor/codemirror/javascript.js"></script>
@@ -209,7 +238,7 @@
 <script src="assets/vendor/codemirror/htmlmixed.js"></script>
 <script src="assets/vendor/codemirror/xml-fold.js"></script>
 <script src="assets/vendor/codemirror/matchtags.js"></script>
-<script src="assets/editor.js?v=8"></script>
-<script src="assets/app.js?v=8"></script>
+<script src="assets/editor.js?v=9"></script>
+<script src="assets/app.js?v=9"></script>
 </body>
 </html>

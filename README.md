@@ -1,6 +1,6 @@
 # Ujian Sumatif HTML — Halaman Biodata (PPLG)
 
-Web app ujian praktik HTML. Siswa melihat **gambar contoh tampilan** halaman biodata, lalu menulis kode HTML sampai hasilnya sama. Jawaban **dinilai otomatis** dan masuk ke **Google Sheet** guru.
+Web app ujian praktik HTML. Siswa melihat **gambar contoh tampilan** halaman biodata, lalu menulis kode HTML dengan bentuk yang sama, tetapi berisi **data pribadinya sendiri**. Jawaban **dinilai otomatis** dan masuk ke **Google Sheet** guru.
 
 Materi yang diujikan: struktur dasar HTML, heading (`h1`, `h2`), paragraf (`p`), list (`ul`, `ol`, `li`), serta format teks (`strong`, `i`, `u`).
 
@@ -29,7 +29,9 @@ Isi Mode Guru:
 
 ## Indikator penilaian (khusus guru)
 
-Penilaian otomatis berbasis **27 indikator** yang disusun dari kunci jawaban. Siswa **tidak** melihat indikator, aspek, maupun rincian skor; siswa hanya melihat nilai akhir (bisa dimatikan lewat `tampilkanNilai` di `config.js`). Rincian per aspek dan per indikator tercatat di Google Sheet, tab **Ujian HTML**.
+Siswa **membuat biodata dirinya sendiri** dengan bentuk yang sama seperti contoh. Karena isinya berbeda-beda, teks hanya dicocokkan untuk bagian yang memang harus sama: `<title>`, judul (h1/h2), dan label Data Diri. Isi data dinilai dari struktur, jumlah item, dan letak format teks.
+
+Penilaian otomatis memakai **32 indikator**. Siswa **tidak** melihat indikator, aspek, maupun rincian skor; siswa hanya melihat nilai akhir (bisa dimatikan lewat `tampilkanNilai` di `config.js`). Rinciannya ada di Mode Guru dan di Google Sheet, tab **Ujian HTML**.
 
 | Kode | Indikator | Skor maks |
 |---|---|---|
@@ -39,26 +41,31 @@ Penilaian otomatis berbasis **27 indikator** yang disusun dari kunci jawaban. Si
 | A3 | `<head>` berisi `<title>`, ditutup dengan benar | 4 |
 | A4 | Isi `<title>` adalah "Biodata Siswa" | 4 |
 | A5 | `<body>` berisi seluruh isi halaman, ditutup dengan benar | 4 |
-| **B** | **Heading** | **15** |
-| B1 | Heading `<h1>` "Biodata Siswa" | 2,5 |
-| B2–B6 | Heading `<h2>` "Data Diri", "Hobi", "Keahlian", "Riwayat Pendidikan", "Cita-cita" | 2,5 per heading |
-| **C** | **Paragraf** | **10** |
-| C1 | Paragraf `<p>` pembuka ("Halo! Perkenalkan, …") | 5 |
-| C2 | Paragraf `<p>` bagian "Cita-cita" | 5 |
-| **D** | **Jenis list** | **12** |
-| D1 | Bagian "Data Diri" memakai `<ul>` | 3 |
-| D2 | Bagian "Hobi" memakai `<ul>` | 3 |
-| D3 | Bagian "Keahlian" memakai `<ol>` | 3 |
-| D4 | Bagian "Riwayat Pendidikan" memakai `<ol>` | 3 |
-| **E** | **Isi list** (teks tiap `<li>`) | **18** |
-| E1 | 7 item "Data Diri" | 7 |
-| E2 | 4 item "Hobi" | 4 |
-| E3 | 3 item "Keahlian" | 3 |
-| E4 | 4 item "Riwayat Pendidikan" | 4 |
-| **F** | **Format teks** | **15** |
-| F1 | Teks tebal `<strong>`/`<b>` di 9 tempat (label Data Diri, "HTML", "programmer") | 5 |
-| F2 | Teks miring `<i>`/`<em>` di 2 tempat ("halaman biodata", "game") | 5 |
-| F3 | Garis bawah `<u>` di 2 tempat ("SMK Negeri 2 Bandung", "aplikasi bermanfaat") | 5 |
+| **B** | **Heading** (teks harus sama dengan contoh) | **15** |
+| B1 | `<h1>` "Biodata Siswa" | 2,5 |
+| B2–B6 | `<h2>` "Data Diri", "Hobi", "Keahlian", "Riwayat Pendidikan", "Cita-cita" | 2,5 per heading |
+| **C** | **Paragraf** (boleh kalimat sendiri, minimal 6 kata) | **10** |
+| C1 | Paragraf `<p>` pembuka | 5 |
+| C2 | Paragraf `<p>` di bagian Cita-cita | 5 |
+| **D** | **Jenis list & jumlah item** | **12** |
+| D1 | Data Diri memakai `<ul>` dengan 7 item | 3 |
+| D2 | Hobi memakai `<ul>` dengan 4 item | 3 |
+| D3 | Keahlian memakai `<ol>` dengan 3 item | 3 |
+| D4 | Riwayat Pendidikan memakai `<ol>` dengan 4 item | 3 |
+| **E** | **Isi list & data pribadi** | **18** |
+| E1 | 7 item Data Diri: label sama dengan contoh ("Nama Lengkap:", …) dan datanya terisi | 3 |
+| E2 | 4 item Hobi terisi | 3 |
+| E3 | 3 item Keahlian terisi | 3 |
+| E4 | 4 item Riwayat Pendidikan terisi | 3 |
+| E5 | Data contoh sudah diganti dengan data pribadi (penuh bila ≥ 60% data berbeda dari data Andi) | 6 |
+| **F** | **Format teks** (letaknya sama dengan contoh) | **15** |
+| F1 | 7 label Data Diri dicetak tebal | 5 |
+| F2 | Teks miring `<i>` di paragraf pembuka | 1,67 |
+| F3 | Teks miring `<i>` di list Hobi | 1,67 |
+| F4 | Teks tebal `<strong>` di list Keahlian | 1,67 |
+| F5 | Garis bawah `<u>` di list Riwayat Pendidikan | 1,67 |
+| F6 | Teks tebal `<strong>` di paragraf Cita-cita | 1,67 |
+| F7 | Garis bawah `<u>` di paragraf Cita-cita | 1,67 |
 | **G** | **Penulisan tag** | **10** |
 | G1 | Semua tag ditutup & bersarang dengan benar (−1 per kesalahan) | 6 |
 | G2 | Tidak ada salah ketik nama tag | 2 |
@@ -66,15 +73,15 @@ Penilaian otomatis berbasis **27 indikator** yang disusun dari kunci jawaban. Si
 | | **Total** | **100** |
 
 **Aturan penskoran:**
-- Teks dibandingkan tanpa memperhatikan spasi, indentasi, dan huruf besar/kecil tag. Teks persis/hampir persis mendapat skor penuh, sedikit salah ketik 70%, banyak salah ketik 40%.
+- Judul dan label dibandingkan tanpa memperhatikan spasi, indentasi, dan huruf besar/kecil tag. Teks persis/hampir persis mendapat skor penuh, sedikit salah ketik 70%, banyak salah ketik 40%.
+- `<strong>`/`<b>` dan `<i>`/`<em>` dianggap sama.
 - Heading dengan teks benar tetapi level salah (misalnya `h3` untuk `h2`) mendapat 50%.
-- List dicocokkan per bagian (di bawah `h2` yang sama). Jenis list benar tetapi jumlah item berbeda mendapat 80%.
-- Paragraf yang benar tetapi berada di bagian lain mendapat 70%.
-- Skor aspek G dikalikan kelengkapan isi (rata-rata aspek B, C, E), supaya halaman yang belum selesai tidak mendapat poin penulisan penuh.
+- List dan paragraf dicari per bagian (di bawah `h2` yang sama). Jenis list benar tetapi jumlah item berbeda mendapat 80%.
+- Skor aspek G dikalikan kelengkapan isi (rata-rata B, C, dan E1–E4), supaya halaman yang belum selesai tidak mendapat poin penulisan penuh.
 
-**Contoh hasil uji otomatis:** jawaban sama persis 100; semua `ol` diganti `ul` 94; `<li>` tidak pernah ditutup 94; tanpa `<!DOCTYPE>` dan `<head>` 88; tanpa format teks 85; baru setengah halaman 63; kosong 0.
+**Contoh hasil uji otomatis:** data pribadi lengkap dan benar 100; Hobi memakai `ol` 97; label Data Diri tidak tebal 95; menyalin data contoh persis 94; `<li>` tidak pernah ditutup 94; tanpa format teks 85; semua `h2` ditulis `h3` 81; baru setengah halaman 63; kosong 0.
 
-Indikator otomatis mengikuti kunci jawaban. Kalau soal diganti, indikator ikut tersusun ulang. Untuk melihat daftarnya, jalankan fungsi `ujianHTML_daftarIndikator` di editor Apps Script.
+Indikator tersusun otomatis dari kunci jawaban. Kalau soal diganti, indikator ikut menyesuaikan. Untuk melihat daftarnya, jalankan `ujianHTML_daftarIndikator` di editor Apps Script.
 
 ## Cara memasang (sekali saja)
 
@@ -97,7 +104,7 @@ Setelah 1–2 menit, aplikasi bisa dibuka di `https://smks-sentosa.github.io/pro
    ```
 
    Baris ini hanya menangani kiriman ujian HTML. Kiriman MPI tetap diproses seperti biasa.
-5. Klik **Simpan**. Untuk menguji, pilih fungsi `ujianHTML_coba` lalu klik **Jalankan**. Log harus menampilkan nilai 100 beserta skor tiap indikator.
+5. Klik **Simpan**. Untuk menguji, pilih fungsi `ujianHTML_coba` lalu klik **Jalankan**. Log menampilkan nilai 94 beserta skor tiap indikator. Nilainya 94, bukan 100, karena kunci memakai data contoh, sehingga indikator E5 (data pribadi) tidak terpenuhi.
 6. **Perbarui deployment tanpa mengganti URL:** klik **Terapkan → Kelola deployment** → ikon pensil (**Edit**) → Versi: **Versi baru** → **Terapkan**.
    Jangan memilih "Deployment baru", karena itu akan membuat URL baru dan MPI ikut berubah alamat.
 

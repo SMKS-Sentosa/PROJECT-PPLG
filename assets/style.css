@@ -112,7 +112,7 @@ details li { margin-bottom: 4px; }
 .kemajuan-teks b { color: var(--teks); }
 .kemajuan-bar { height: 7px; background: var(--garis); border-radius: 99px; overflow: hidden; margin-top: 3px; }
 .kemajuan-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--biru), var(--hijau)); transition: width .4s; }
-.aksi-atas { display: flex; align-items: center; gap: 8px; }
+.aksi-atas { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .status-simpan { font-size: .75rem; color: var(--redup); white-space: nowrap; }
 .nav-bagian { max-width: 1040px; margin: 0 auto; padding: 0 14px 8px; display: flex; gap: 6px; overflow-x: auto; }
 .nav-bagian a {
@@ -210,3 +210,15 @@ details li { margin-bottom: 4px; }
 .tautan-guru { text-align: center; margin: 0; font-size: .85rem; }
 .tautan-guru a { color: var(--redup); text-decoration: none; }
 .tautan-guru a:hover { color: var(--biru); }
+
+/* Kotak data pribadi */
+.kotak-pribadi { margin: 12px 0; border: 2px dashed #f59e0b; background: #fffbeb; border-radius: 12px; padding: 12px 14px; font-size: .9rem; }
+.kotak-pribadi-judul { font-weight: 800; font-size: 1rem; color: #92400e; margin-bottom: 4px; }
+.kotak-pribadi p { margin: 0 0 8px; }
+.dua-kolom { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dua-kolom > div { background: #fff; border-radius: 10px; padding: 8px 10px; border: 1px solid #fde68a; }
+.dua-kolom ul { margin: 4px 0 0; padding-left: 18px; }
+.dua-kolom li { margin-bottom: 3px; }
+.kolom-ganti b:first-child { color: #15803d; }
+.kolom-tetap b:first-child { color: #1d4ed8; }
+@media (max-width: 640px) { .dua-kolom { grid-template-columns: 1fr; } }

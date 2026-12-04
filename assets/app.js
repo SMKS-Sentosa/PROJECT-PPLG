@@ -59,10 +59,10 @@
   };
   var LANGKAH = [
     { id: 'mulai', ikon: '✍️', judul: 'Isi nama & mulai', isi: 'Tulis nama lengkap lalu tekan Mulai Ujian.' },
-    { id: 'amati', ikon: '👀', judul: 'Amati contoh', isi: 'Gulir gambar contoh sampai paling bawah.' },
+    { id: 'amati', ikon: '👀', judul: 'Amati contoh', isi: 'Gulir gambar contoh sampai bawah. Perhatikan tag dan formatnya.' },
     { id: 'struktur', ikon: '🧱', judul: 'Tulis struktur dasar', isi: 'doctype, html, head, title "Biodata Siswa", body.' },
-    { id: 'isi', ikon: '🏷️', judul: 'Isi dengan tag yang tepat', isi: 'Heading, paragraf, list, dan format teks sesuai contoh.' },
-    { id: 'banding', ikon: '⚖️', judul: 'Bandingkan hasil', isi: 'Buka Hasil Kodeku / Bandingkan, perbaiki sampai sama.' },
+    { id: 'isi', ikon: '🪪', judul: 'Isi dengan data pribadimu', isi: 'Ganti data Andi dengan datamu. Tag, judul, label, dan format tetap seperti contoh.' },
+    { id: 'banding', ikon: '⚖️', judul: 'Bandingkan hasil', isi: 'Buka Bandingkan: bentuknya harus sama, isinya datamu.' },
     { id: 'kumpul', ikon: '📤', judul: 'Kumpulkan', isi: 'Yakin sudah sama? Tekan Kumpulkan.' }
   ];
 
@@ -120,6 +120,9 @@
   $('teks-kelas').textContent = C.kelas || 'X PPLG';
   $('gambar-contoh').src = $('tautan-contoh').href = C.gambarContoh || 'assets/contoh-tampilan.png';
   if (C.tombolRapikan === false) $('btn-rapikan').hidden = true;
+  document.querySelectorAll('.slot-pribadi').forEach(function (slot) {
+    slot.appendChild(document.importNode($('tpl-pribadi').content, true));
+  });
   buatLangkah($('langkah-masuk'));
   buatLangkah($('langkah-ujian'));
   buatKartuTag($('tag-masuk'), false);
@@ -289,7 +292,7 @@
       dialog('Kode masih kosong', 'Tulis kode HTML terlebih dahulu sebelum mengumpulkan.', [{ teks: 'Oke', kelas: 'utama' }]);
       return;
     }
-    var pesan = 'Setelah dikumpulkan, kode tidak bisa diubah lagi. Pastikan hasilnya sudah sama dengan contoh.';
+    var pesan = 'Setelah dikumpulkan, kode tidak bisa diubah lagi. Pastikan bentuknya sudah sama dengan contoh dan isinya sudah memakai data pribadimu.';
     dialog('Kumpulkan jawaban?', pesan, [
       { teks: 'Periksa lagi' },
       { teks: 'Ya, kumpulkan', kelas: 'utama', aksi: kirim }
