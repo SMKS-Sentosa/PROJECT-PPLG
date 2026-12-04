@@ -7,7 +7,10 @@ Materi yang diujikan: struktur dasar HTML, heading (`h1`, `h2`), paragraf (`p`),
 ## Fitur
 
 - Kotak kode dengan warna kode, tag penutup otomatis, indentasi rapi (Enter/Tab = 4 spasi), dan tombol **Rapikan**. Bisa dipakai dengan keyboard laptop maupun HP.
-- Tab **Contoh Tampilan** dan **Hasil Kode Saya** untuk membandingkan hasil.
+- Halaman ujian tersusun dari atas ke bawah: **1 Petunjuk → 2 Soal → 3 Kode → 4 Tag**, dengan tombol navigasi cepat di bilah atas.
+- Petunjuk interaktif: 6 langkah yang tercentang otomatis saat dikerjakan, serta aturan, bantuan, dan aspek penilaian yang bisa dibuka-tutup.
+- Soal: tab **Contoh**, **Hasil Kodeku** (pratinjau langsung), dan **Bandingkan** (berdampingan).
+- Kartu tag di paling bawah: hijau ✓ bila tag sudah dipakai, klik untuk menyisipkan tag ke kode. Bilah kemajuan "Tag dipakai x/14" di atas.
 - Jawaban tersimpan otomatis di browser. Kalau halaman tertutup atau ter-refresh, kode tidak hilang.
 - Penilaian otomatis (nilai 0–100) beserta rincian per bagian dan catatan kesalahan.
 - Kalau internet bermasalah saat mengumpulkan, siswa bisa mengunduh jawabannya sebagai file `.html`.
