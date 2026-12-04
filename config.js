@@ -12,7 +12,7 @@ window.CONFIG_UJIAN = {
   // Kelas peserta ujian (tidak perlu dipilih siswa).
   kelas: 'X PPLG',
 
-  // Tampilkan nilai ke siswa setelah mengumpulkan?
+  // Tampilkan nilai akhir ke siswa setelah mengumpulkan? (rincian indikator tidak pernah ditampilkan)
   tampilkanNilai: true,
 
   // Tampilkan tombol "Rapikan" (merapikan indentasi otomatis)?

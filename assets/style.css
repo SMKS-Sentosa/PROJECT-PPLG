@@ -84,6 +84,8 @@ code { background: #eef2ff; color: #3730a3; padding: 1px 5px; border-radius: 4px
   position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; border-radius: 50%;
   border: 2px solid #cbd5e1; display: grid; place-items: center; color: #fff; font-size: .7rem; font-weight: 800;
 }
+.langkah.bisa-klik { cursor: pointer; }
+.langkah.bisa-klik:hover { border-color: #93c5fd; }
 .langkah.selesai { background: var(--hijau-muda); border-color: #86efac; }
 .langkah.selesai .cek { background: var(--hijau); border-color: var(--hijau); }
 .lipatan { display: grid; gap: 8px; margin-top: 12px; }

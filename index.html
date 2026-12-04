@@ -6,7 +6,7 @@
 <title>Ujian HTML — PPLG</title>
 <link rel="stylesheet" href="assets/vendor/codemirror/codemirror.css">
 <link rel="stylesheet" href="assets/vendor/codemirror/dracula.css">
-<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="stylesheet" href="assets/style.css?v=7">
 </head>
 <body>
 
@@ -72,10 +72,6 @@
         <div class="judul-kecil" id="teks-judul-2"></div>
         <div class="identitas" id="teks-identitas"></div>
       </div>
-      <div class="kemajuan" title="Jumlah jenis tag yang sudah kamu pakai">
-        <div class="kemajuan-teks"><span>Tag dipakai</span><b id="teks-kemajuan">0/14</b></div>
-        <div class="kemajuan-bar"><i id="bar-kemajuan"></i></div>
-      </div>
       <div class="aksi-atas">
         <span class="status-simpan" id="status-simpan"></span>
         <button class="tombol garis" id="btn-keluar">Keluar</button>
@@ -98,7 +94,7 @@
         <button class="tombol kecil garis" id="btn-lipat-petunjuk" aria-expanded="true">Sembunyikan</button>
       </div>
       <div id="isi-petunjuk">
-        <p class="keterangan">Langkah tercentang otomatis saat kamu mengerjakannya. Isi <code>&lt;title&gt;</code> dengan <b>Biodata Siswa</b> (tidak terlihat di gambar).</p>
+        <p class="keterangan">Klik kartu langkah untuk mencentangnya sebagai pengingat. Isi <code>&lt;title&gt;</code> dengan <b>Biodata Siswa</b> (tidak terlihat di gambar).</p>
         <ol class="langkah-grid" id="langkah-ujian"></ol>
         <div class="lipatan">
           <details>
@@ -120,21 +116,6 @@
               <li>Klik kartu di bagian <b>Tag</b> (paling bawah) untuk menyisipkan tag ke posisi kursor.</li>
               <li>Kode tersimpan otomatis. Jika halaman tertutup, buka lagi dan lanjutkan.</li>
             </ul>
-          </details>
-          <details>
-            <summary>📊 Aspek penilaian</summary>
-            <table class="tabel-nilai">
-              <tbody>
-                <tr><td>Struktur dasar HTML (doctype, html, head, title, body)</td><td>20</td></tr>
-                <tr><td>Heading (h1, h2)</td><td>15</td></tr>
-                <tr><td>Paragraf (p)</td><td>10</td></tr>
-                <tr><td>Jenis list (ul / ol)</td><td>10</td></tr>
-                <tr><td>Isi list (li)</td><td>20</td></tr>
-                <tr><td>Format teks (strong, i, u)</td><td>15</td></tr>
-                <tr><td>Penulisan tag (semua tag ditutup dengan benar)</td><td>10</td></tr>
-                <tr><th>Total</th><th>100</th></tr>
-              </tbody>
-            </table>
           </details>
         </div>
       </div>
@@ -177,7 +158,7 @@
     <!-- 4. TAG -->
     <section class="kartu" id="bag-tag">
       <h2 class="judul-bagian"><span class="nomor ungu">4</span> Tag yang digunakan</h2>
-      <p class="keterangan">Kartu berwarna hijau ✓ berarti tag itu sudah ada di kodemu. <b>Klik kartu</b> untuk menyisipkan tag ke posisi kursor.</p>
+      <p class="keterangan"><b>Klik kartu</b> untuk menyisipkan tag ke posisi kursor di kotak kode.</p>
       <div id="tag-ujian"></div>
     </section>
   </main>
@@ -194,8 +175,7 @@
       <p id="teks-selesai"></p>
       <div id="kotak-nilai" class="kotak-nilai" hidden>
         <div class="angka-nilai" id="angka-nilai"></div>
-        <table id="tabel-rincian"></table>
-      </div>
+              </div>
       <button class="tombol garis besar" id="btn-awal">Kembali ke halaman awal</button>
     </div>
   </main>
@@ -220,7 +200,7 @@
     el.hidden = false;
   }, true);
 </script>
-<script src="config.js?v=6"></script>
+<script src="config.js?v=7"></script>
 <script src="assets/vendor/codemirror/codemirror.js"></script>
 <script src="assets/vendor/codemirror/xml.js"></script>
 <script src="assets/vendor/codemirror/javascript.js"></script>
@@ -228,7 +208,7 @@
 <script src="assets/vendor/codemirror/htmlmixed.js"></script>
 <script src="assets/vendor/codemirror/xml-fold.js"></script>
 <script src="assets/vendor/codemirror/matchtags.js"></script>
-<script src="assets/editor.js?v=6"></script>
-<script src="assets/app.js?v=6"></script>
+<script src="assets/editor.js?v=7"></script>
+<script src="assets/app.js?v=7"></script>
 </body>
 </html>

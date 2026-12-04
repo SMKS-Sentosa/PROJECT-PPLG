@@ -79,6 +79,13 @@
       li.appendChild(el('span', 'langkah-ikon', l.ikon));
       var t = el('div'); t.appendChild(el('b', '', (i + 1) + '. ' + l.judul)); t.appendChild(el('span', 'isi', l.isi));
       li.appendChild(t); li.appendChild(el('span', 'cek', '✓'));
+      if (wadah.id === 'langkah-ujian') {
+        li.classList.add('bisa-klik'); li.title = 'Klik untuk mencentang';
+        li.addEventListener('click', function () {
+          if (l.id === 'mulai' || l.id === 'kumpul') return;
+          langkah[l.id] = !langkah[l.id]; tandaiLangkah(); simpanDraf();
+        });
+      }
       wadah.appendChild(li);
     });
   }
@@ -94,7 +101,6 @@
         b.appendChild(el('span', 'nama-tag', t.nama));
         b.appendChild(el('span', 'fungsi', t.fungsi));
         b.appendChild(el('span', 'contoh-tag', CONTOH[t.nama]));
-        if (bisaSisip) b.appendChild(el('span', 'status', 'belum'));
         b.addEventListener('click', function () {
           if (bisaSisip) sisipTag(t, b);
           else b.classList.toggle('buka');
@@ -201,29 +207,7 @@
     $('status-simpan').textContent = ok ? '💾 Tersimpan' : '';
   }
 
-  var tagDipakaiSebelum = {};
-  function perbaruiStatus() {
-    var kode = editor ? editor.getValue().replace(/<!--[\s\S]*?-->/g, '') : '';
-    var jumlah = 0, ada = {};
-    TAG.forEach(function (t) {
-      ada[t.nama] = t.cek.test(kode);
-      if (ada[t.nama]) jumlah++;
-    });
-    document.querySelectorAll('#tag-ujian .kartu-tag').forEach(function (k) {
-      var d = ada[k.dataset.tag];
-      k.classList.toggle('dipakai', d);
-      k.querySelector('.status').textContent = d ? '✓ dipakai' : 'belum';
-      if (d && !tagDipakaiSebelum[k.dataset.tag]) { k.classList.remove('denyut'); void k.offsetWidth; k.classList.add('denyut'); }
-    });
-    tagDipakaiSebelum = ada;
-    $('teks-kemajuan').textContent = jumlah + '/' + TAG.length;
-    $('bar-kemajuan').style.width = Math.round(jumlah / TAG.length * 100) + '%';
-
-    langkah.struktur = TAG.filter(function (t) { return t.g === 'struktur'; }).every(function (t) { return ada[t.nama]; }) &&
-      /<title[^>]*>\s*biodata siswa\s*<\/title>/i.test(kode);
-    langkah.isi = TAG.filter(function (t) { return t.g !== 'struktur'; }).every(function (t) { return ada[t.nama]; });
-    tandaiLangkah();
-  }
+  function perbaruiStatus() { tandaiLangkah(); }
   function tandaiLangkah() {
     document.querySelectorAll('#langkah-ujian .langkah').forEach(function (li) {
       li.classList.toggle('selesai', !!langkah[li.dataset.langkah]);
@@ -305,9 +289,7 @@
       dialog('Kode masih kosong', 'Tulis kode HTML terlebih dahulu sebelum mengumpulkan.', [{ teks: 'Oke', kelas: 'utama' }]);
       return;
     }
-    var kurang = TAG.filter(function (t) { return !tagDipakaiSebelum[t.nama]; }).map(function (t) { return t.nama; });
     var pesan = 'Setelah dikumpulkan, kode tidak bisa diubah lagi. Pastikan hasilnya sudah sama dengan contoh.';
-    if (kurang.length) pesan = 'Tag yang belum kamu pakai: ' + kurang.join(', ') + '. ' + pesan;
     dialog('Kumpulkan jawaban?', pesan, [
       { teks: 'Periksa lagi' },
       { teks: 'Ya, kumpulkan', kelas: 'utama', aksi: kirim }
@@ -355,7 +337,7 @@
   }
 
   function selesai(data, hasil) {
-    var rekam = { nama: data.nama, kelas: data.kelas, nilai: hasil.nilai, rincian: hasil.rincian };
+    var rekam = { nama: data.nama, kelas: data.kelas, nilai: hasil.nilai };
     tulis(KUNCI_SELESAI, rekam);
     hapus(KUNCI_DRAF);
     siswa = null;
@@ -367,13 +349,6 @@
     if (C.tampilkanNilai !== false && typeof r.nilai === 'number') {
       $('kotak-nilai').hidden = false;
       $('angka-nilai').textContent = r.nilai;
-      var t = $('tabel-rincian'); t.innerHTML = '';
-      (r.rincian || []).forEach(function (x) {
-        var tr = el('tr');
-        tr.appendChild(el('td', '', x.bagian));
-        tr.appendChild(el('td', '', x.skor + ' / ' + x.maks));
-        t.appendChild(tr);
-      });
     }
     tampilkanLayar('layar-selesai');
   }
