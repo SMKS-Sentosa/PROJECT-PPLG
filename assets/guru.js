@@ -53,6 +53,9 @@
       })
       .catch(function (e) {
         var pesan = e.message === 'Failed to fetch' ? 'Tidak bisa terhubung. Periksa internet.' : e.message;
+        if (/mpi/i.test(pesan)) pesan = 'Apps Script belum mengenali ujian HTML (pesan server: "' + e.message + '"). ' +
+          'Pastikan baris ujianHTML_tangani sudah menjadi baris pertama di doPost pada Code.gs, ' +
+          'lalu perbarui deployment: Terapkan → Kelola deployment → Edit → Versi baru → Terapkan.';
         if (dariForm || $('layar-rekap').hidden) { tampilkanPesan(pesan); tulisSesi(''); }
         else $('status-ambil').textContent = '⚠️ ' + pesan;
       })

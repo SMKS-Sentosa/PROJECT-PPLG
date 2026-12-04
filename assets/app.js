@@ -335,7 +335,12 @@
         if (!hasil || !hasil.ok) throw new Error((hasil && (hasil.error || hasil.pesan)) || 'Server menolak jawaban');
         selesai(data, hasil);
       })
-      .catch(function (err) { gagal(data, 'Jawaban gagal terkirim (' + err.message + '). Periksa koneksi internet lalu coba lagi.'); })
+      .catch(function (err) {
+        var pesan = /mpi/i.test(err.message)
+          ? 'Jawaban belum bisa diterima server (' + err.message + '). Beri tahu guru: Apps Script ujian belum diperbarui.'
+          : 'Jawaban gagal terkirim (' + err.message + '). Periksa koneksi internet lalu coba lagi.';
+        gagal(data, pesan);
+      })
       .then(function () { btn.disabled = false; btn.textContent = 'Kumpulkan'; });
   }
 
