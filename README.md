@@ -17,7 +17,7 @@ Materi yang diujikan: struktur dasar HTML, heading (`h1`, `h2`), paragraf (`p`),
 
 ## Mode Guru
 
-Buka **`guru.html`** (misalnya `https://smks-sentosa.github.io/project-pplg/guru.html`, atau lewat tautan 🔒 Mode Guru di bawah halaman siswa), lalu masukkan **kunci guru**. Kunci ini diatur di `Kunci.gs` pada Apps Script (`KUNCI_GURU_UJIAN_HTML`) dan tidak tersimpan di repo.
+Buka **`guru.html`** (misalnya `https://smks-sentosa.github.io/PROJECT-PPLG/guru.html`, atau lewat tautan 🔒 Mode Guru di bawah halaman siswa), lalu masukkan **kunci guru**. Kunci ini diatur di `Kunci.gs` pada Apps Script (`KUNCI_GURU_UJIAN_HTML`) dan tidak tersimpan di repo.
 
 Isi Mode Guru:
 - **Ringkasan:** jumlah siswa, rata-rata, nilai tertinggi/terendah, jumlah tuntas (KKM diatur di `config.js`, bawaan 75).
@@ -90,7 +90,7 @@ Ujian ini memakai **Google Sheet dan Apps Script yang sama dengan MPI** (URL yan
 ### 1. Aktifkan GitHub Pages
 
 Repo → **Settings → Pages** → Source: **Deploy from a branch**, branch **main**, folder **/ (root)** → **Save**.
-Setelah 1–2 menit, aplikasi bisa dibuka di `https://smks-sentosa.github.io/project-pplg/`.
+Setelah 1–2 menit, aplikasi bisa dibuka di `https://smks-sentosa.github.io/PROJECT-PPLG/`.
 
 ### 2. Tambahkan ujian ke Apps Script MPI
 
