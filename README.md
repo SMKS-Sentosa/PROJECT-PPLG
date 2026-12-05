@@ -31,7 +31,7 @@ Isi Mode Guru:
 
 Siswa **membuat biodata dirinya sendiri** dengan bentuk yang sama seperti contoh. Karena isinya berbeda-beda, teks hanya dicocokkan untuk bagian yang memang harus sama: `<title>`, judul (h1/h2), dan label Data Diri. Isi data dinilai dari struktur, jumlah item, dan letak format teks.
 
-Penilaian otomatis memakai **32 indikator**. Siswa **tidak** melihat indikator, aspek, maupun rincian skor; siswa hanya melihat nilai akhir (bisa dimatikan lewat `tampilkanNilai` di `config.js`). Rinciannya ada di Mode Guru dan di Google Sheet, tab **Ujian HTML**.
+Penilaian otomatis memakai **32 indikator**. Siswa **tidak** melihat indikator, aspek, maupun rincian skor; nilai akhir juga **tidak** ditampilkan ke siswa (bawaan `tampilkanNilai: false` di `config.js`; ubah ke `true` bila nilai akhir boleh dilihat siswa). Rinciannya ada di Mode Guru dan di Google Sheet, tab **Ujian HTML**.
 
 | Kode | Indikator | Skor maks |
 |---|---|---|

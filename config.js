@@ -16,7 +16,7 @@ window.CONFIG_UJIAN = {
   kkm: 75,
 
   // Tampilkan nilai akhir ke siswa setelah mengumpulkan? (rincian indikator tidak pernah ditampilkan)
-  tampilkanNilai: true,
+  tampilkanNilai: false,
 
   // Tampilkan tombol "Rapikan" (merapikan indentasi otomatis)?
   tombolRapikan: true,

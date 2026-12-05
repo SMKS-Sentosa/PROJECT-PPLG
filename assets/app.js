@@ -360,7 +360,9 @@
   }
 
   function selesai(data, hasil) {
-    var rekam = { nama: data.nama, kelas: data.kelas, nilai: hasil.nilai };
+    var rekam = { nama: data.nama, kelas: data.kelas };
+    // nilai hanya disimpan di browser bila memang boleh ditampilkan ke siswa
+    if (C.tampilkanNilai !== false) rekam.nilai = hasil.nilai;
     tulis(KUNCI_SELESAI, rekam);
     hapus(KUNCI_DRAF);
     siswa = null;
