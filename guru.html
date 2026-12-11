@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Mode Guru — Rekap Ujian HTML</title>
-<link rel="stylesheet" href="assets/style.css?v=13">
-<link rel="stylesheet" href="assets/guru.css?v=13">
+<link rel="stylesheet" href="assets/style.css?v=14">
+<link rel="stylesheet" href="assets/guru.css?v=14">
 </head>
 <body>
 
@@ -71,6 +71,24 @@
   </section>
 
   <section class="kartu">
+    <div class="kepala-bagian">
+      <h2 class="judul-bagian"><span class="nomor hijau">🖥️</span> Hasil tampilan web siswa</h2>
+      <div class="alat-galeri">
+        <label class="saklar"><input type="checkbox" id="cek-contoh-galeri" checked> Tampilkan contoh</label>
+        <label class="saklar">Ukuran
+          <select id="pilih-ukuran-galeri">
+            <option value="kecil">Kecil</option>
+            <option value="sedang" selected>Sedang</option>
+            <option value="besar">Besar</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <p class="keterangan">Hasil kode HTML tiap siswa ditampilkan sebagai halaman web (mengikuti pencarian &amp; urutan tabel). Klik kartu untuk melihat lebih besar beserta rincian nilainya.</p>
+    <div class="galeri sedang" id="galeri"></div>
+  </section>
+
+  <section class="kartu">
     <h2 class="judul-bagian"><span class="nomor ungu">🎯</span> Ketercapaian indikator</h2>
     <p class="keterangan">Rata-rata ketercapaian tiap indikator (kiriman yang tampil di tabel). Diurutkan dari yang paling sulit.</p>
     <div id="analisis"></div>
@@ -100,6 +118,7 @@
           <button class="tab aktif" data-dtab="hasil">👁️ Tampilan siswa</button>
           <button class="tab" data-dtab="kode">⌨️ Kode</button>
           <button class="tab" data-dtab="contoh">🖼️ Contoh</button>
+          <button class="tab tab-penuh" id="btn-layar-penuh" title="Tampilkan memenuhi layar">⛶ Layar penuh</button>
         </div>
         <div class="bingkai-detail">
           <iframe id="detail-frame" sandbox title="Tampilan kode siswa"></iframe>
@@ -111,7 +130,7 @@
   </div>
 </div>
 
-<script src="config.js?v=13"></script>
-<script src="assets/guru.js?v=13"></script>
+<script src="config.js?v=14"></script>
+<script src="assets/guru.js?v=14"></script>
 </body>
 </html>

@@ -124,6 +124,7 @@
     gambarStat(rows);
     gambarSebaran(rows);
     gambarTabel(rows);
+    gambarGaleri(rows);
     gambarAnalisis(rows);
   }
 
@@ -204,6 +205,73 @@
     });
   }
 
+  // ---------------------------------------------------------------
+  //  Galeri hasil tampilan web siswa
+  //  Tiap kode siswa dirender di iframe ber-sandbox (skrip siswa tidak
+  //  dijalankan, jadi kunci guru di halaman ini tetap aman).
+  // ---------------------------------------------------------------
+  var tandaGaleri = '';
+  function gambarGaleri(rows) {
+    var g = $('galeri');
+    var adaContoh = $('cek-contoh-galeri').checked;
+    // Jangan render ulang bila isinya sama (mis. saat perbarui otomatis), supaya tidak berkedip
+    var tanda = (adaContoh ? 'c|' : '|') + rows.map(function (r) { return r.nama + '@' + r.waktu; }).join('|');
+    if (tanda === tandaGaleri && g.childNodes.length) return;
+    tandaGaleri = tanda;
+    g.innerHTML = '';
+
+    if (adaContoh) {
+      var kc = el('div', 'kartu-galeri contoh');
+      var lc = el('div', 'layar-mini');
+      var img = el('img'); img.src = C.gambarContoh || 'assets/contoh-tampilan.png'; img.alt = 'Contoh tampilan';
+      lc.appendChild(img); kc.appendChild(lc);
+      var kk = el('div', 'ket-galeri'); kk.appendChild(el('span', 'nama', '🖼️ Contoh yang harus ditiru'));
+      kc.appendChild(kk); g.appendChild(kc);
+    }
+    if (!rows.length) {
+      g.appendChild(el('p', 'keterangan', data.rows.length ? 'Tidak ada siswa yang cocok dengan pencarian.' : 'Belum ada siswa yang mengumpulkan.'));
+      return;
+    }
+    rows.forEach(function (r) {
+      var k = el('div', 'kartu-galeri');
+      k.tabIndex = 0;
+      k.title = 'Klik untuk melihat tampilan ' + r.nama + ' lebih besar';
+      var layar = el('div', 'layar-mini');
+      if (String(r.kode || '').trim()) {
+        var f = document.createElement('iframe');
+        f.setAttribute('sandbox', '');
+        f.setAttribute('loading', 'lazy');
+        f.setAttribute('tabindex', '-1');
+        f.title = 'Tampilan web ' + r.nama;
+        f.srcdoc = r.kode;
+        layar.appendChild(f);
+      } else {
+        layar.appendChild(el('div', 'kosong-mini', '(kode kosong)'));
+      }
+      k.appendChild(layar);
+      var ket = el('div', 'ket-galeri');
+      ket.appendChild(el('span', 'nama', r.nama));
+      ket.appendChild(el('span', 'waktu', jam(r.waktu)));
+      ket.appendChild(el('span', 'lencana ' + (r.nilai >= KKM ? 'tuntas' : 'belum'), String(r.nilai)));
+      k.appendChild(ket);
+      k.addEventListener('click', function () { bukaDetail(r); });
+      k.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); bukaDetail(r); } });
+      g.appendChild(k);
+    });
+    aturSkalaGaleri();
+  }
+  $('cek-contoh-galeri').addEventListener('change', function () { if (data) gambarGaleri(baris()); });
+  // Lebar "layar" siswa disamakan dengan lebar gambar contoh (gambar diambil di layar 2x, jadi dibagi 2)
+  var LEBAR_VIRTUAL = Number(C.lebarLayarGaleri) || 620;
+  $('galeri').style.setProperty('--lebar-virtual', LEBAR_VIRTUAL + 'px');
+  function aturSkalaGaleri() {
+    var m = $('galeri').querySelector('.layar-mini');
+    if (m && m.clientWidth) $('galeri').style.setProperty('--skala', (m.clientWidth / LEBAR_VIRTUAL).toFixed(4));
+  }
+  if (window.ResizeObserver) new ResizeObserver(aturSkalaGaleri).observe($('galeri'));
+  window.addEventListener('resize', aturSkalaGaleri);
+  $('pilih-ukuran-galeri').addEventListener('change', function () { $('galeri').className = 'galeri ' + this.value; aturSkalaGaleri(); });
+
   function gambarAnalisis(rows) {
     var w = $('analisis'); w.innerHTML = '';
     if (!rows.length) { w.appendChild(el('p', 'keterangan', 'Belum ada data.')); return; }
@@ -268,9 +336,15 @@
     $('detail-contoh').hidden = n !== 'contoh';
   }
   document.querySelectorAll('[data-dtab]').forEach(function (b) { b.addEventListener('click', function () { bukaTabDetail(b.dataset.dtab); }); });
+  $('btn-layar-penuh').addEventListener('click', function () {
+    var b = document.querySelector('.bingkai-detail');
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (b.requestFullscreen) b.requestFullscreen();
+    else if (b.webkitRequestFullscreen) b.webkitRequestFullscreen();
+  });
   $('btn-tutup-detail').addEventListener('click', function () { $('detail').hidden = true; });
   $('detail').addEventListener('click', function (e) { if (e.target === this) this.hidden = true; });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') $('detail').hidden = true; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !document.fullscreenElement) $('detail').hidden = true; });
 
   // ---------------------------------------------------------------
   //  Unduh CSV (bisa dibuka di Excel)
