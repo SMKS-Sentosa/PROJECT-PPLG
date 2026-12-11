@@ -15,13 +15,13 @@
  *  MODE GURU (guru.html) mengambil rekap nilai dengan action
  *  "ujianHTML_rekap" dan kunci guru KUNCI_GURU_UJIAN_HTML (di Kunci.gs).
  *
- *  PENILAIAN (nilai maksimal 85 — jumlah bobot ASPEK)
+ *  PENILAIAN (nilai maksimal 90 — jumlah bobot ASPEK)
  *  Halaman contoh (KUNCI_UJIAN_HTML) dibagi menjadi 6 bagian menurut
  *  judulnya: Biodata Siswa, Data Diri, Hobi, Keahlian, Riwayat Pendidikan,
- *  Cita-cita. Nilai 85 hanya untuk jawaban yang paling mendekati contoh:
- *    A. Kelengkapan bagian (51) — tiap bagian ada judul + isi (tulisan bebas)
- *    B. Struktur dokumen   (8)  — doctype, html, head/title, isi di dalam body, tag ditutup
- *    C. Tag sesuai contoh  (14) — h1/h2, p, ul/ol, jumlah item tiap bagian
+ *  Cita-cita. Nilai 90 hanya untuk jawaban yang paling mendekati contoh:
+ *    A. Kelengkapan bagian (54) — tiap bagian ada judul + isi (tulisan bebas)
+ *    B. Struktur dokumen   (9)  — doctype, html, head/title, isi di dalam body, tag ditutup
+ *    C. Tag sesuai contoh  (15) — h1/h2, p, ul/ol, jumlah item tiap bagian
  *    D. Format teks        (8)  — tebal/miring/garis bawah di bagian yang sama
  *    E. Tulisan judul & label (4) — judul bagian dan label Data Diri mirip contoh
  *  Poin B–E dikalikan kelengkapan bagian, jadi halaman kosong tetap 0.
@@ -44,7 +44,7 @@ function ujianHTML_tangani(e) {
   return null;
 }
 
-/** Jalankan dari editor Apps Script: menilai kunci terhadap dirinya sendiri. Hasil wajar 85. */
+/** Jalankan dari editor Apps Script: menilai kunci terhadap dirinya sendiri. Hasil wajar 90. */
 function ujianHTML_coba() {
   var h = UJIAN_HTML.nilaiKode(KUNCI_UJIAN_HTML, KUNCI_UJIAN_HTML);
   Logger.log('Nilai: ' + h.nilai);
@@ -295,12 +295,12 @@ var UJIAN_HTML = (function () {
   function teksAsli(node) { return teksDari(node).replace(/\s+/g, ' ').trim(); }
 
   // ---------------------------------------------------------------
-  //  Aspek penilaian (total = nilai maksimal 85)
+  //  Aspek penilaian (total = nilai maksimal 90)
   // ---------------------------------------------------------------
   var ASPEK = [
-    { id: 'A', nama: 'Kelengkapan bagian', bobot: 51 },   // 6 bagian ada (judul + isi)
-    { id: 'B', nama: 'Struktur dokumen', bobot: 8 },      // doctype, html, head/title, body, penutupan tag
-    { id: 'C', nama: 'Tag sesuai contoh', bobot: 14 },    // h1/h2, p, ul/ol, jumlah item per bagian
+    { id: 'A', nama: 'Kelengkapan bagian', bobot: 54 },   // 6 bagian ada (judul + isi)
+    { id: 'B', nama: 'Struktur dokumen', bobot: 9 },      // doctype, html, head/title, body, penutupan tag
+    { id: 'C', nama: 'Tag sesuai contoh', bobot: 15 },    // h1/h2, p, ul/ol, jumlah item per bagian
     { id: 'D', nama: 'Format teks', bobot: 8 },           // tebal, miring, garis bawah di tempat yang sama
     { id: 'E', nama: 'Tulisan judul & label', bobot: 4 }  // judul bagian dan label Data Diri mirip contoh
   ];
