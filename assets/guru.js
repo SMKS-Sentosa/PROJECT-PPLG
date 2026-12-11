@@ -169,7 +169,7 @@
 
   function gambarTabel(rows) {
     var kolom = [{ k: 'no', t: 'No' }, { k: 'nama', t: 'Nama' }, { k: 'waktu', t: 'Waktu kumpul' }, { k: 'durasi', t: 'Durasi', a: 1 }]
-      .concat(data.aspek.map(function (a) { return { k: a.id, t: a.id + ' (' + a.bobot + ')', a: 1, judul: a.nama }; }))
+      .concat(data.aspek.map(function (a) { return { k: a.id, t: a.nama, a: 1, judul: a.id + '. ' + a.nama + ' (maks. ' + bulat(a.bobot) + ')' }; }))
       .concat([{ k: 'nilai', t: 'Nilai', a: 1 }]);
     var kepala = $('kepala-tabel'); kepala.innerHTML = '';
     kolom.forEach(function (c) {
