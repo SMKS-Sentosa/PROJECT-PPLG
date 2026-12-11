@@ -17,10 +17,14 @@
  *
  *  PENILAIAN BERBASIS INDIKATOR
  *  Indikator disusun otomatis dari kunci jawaban (KUNCI_UJIAN_HTML).
- *  Siswa MENGGANTI data contoh dengan data pribadi, maka yang dicocokkan
- *  teksnya hanya judul (heading), title, dan label Data Diri; isi data
- *  dinilai dari struktur, jumlah item, dan letak format teks. Jalankan ujianHTML_daftarIndikator() untuk melihat
- *  daftar lengkap beserta skor maksimalnya.
+ *  Yang dinilai adalah KEBERADAAN tiap bagian contoh di halaman siswa
+ *  (tag yang dipakai, jumlah item, letak format teks), BUKAN kesamaan
+ *  tulisannya. Judul, title, label, dan isi data boleh ditulis berbeda,
+ *  boleh juga sama persis dengan contoh. Bagian dicocokkan menurut
+ *  urutan <h2> (atau judul yang mirip bila urutannya diubah siswa).
+ *  Jalankan ujianHTML_daftarIndikator() untuk melihat daftar lengkap
+ *  beserta skor maksimalnya, dan ujianHTML_nilaiUlang() untuk menilai
+ *  ulang semua kiriman yang sudah ada dengan aturan terbaru.
  * ================================================================
  */
 
@@ -36,12 +40,21 @@ function ujianHTML_tangani(e) {
 
 /**
  * Jalankan dari editor Apps Script: menilai kunci terhadap dirinya sendiri.
- * Hasil wajar 94: semua indikator penuh kecuali E5, karena kunci memakai data contoh (bukan data pribadi).
+ * Hasil wajar 100.
  */
 function ujianHTML_coba() {
   var h = UJIAN_HTML.nilaiKode(KUNCI_UJIAN_HTML, KUNCI_UJIAN_HTML);
   Logger.log('Nilai: ' + h.nilai);
   h.indikator.forEach(function (i) { Logger.log(i.kode + ' ' + i.deskripsi + ': ' + i.skor + '/' + i.maks); });
+}
+
+/**
+ * Jalankan dari editor Apps Script: menilai ULANG semua kiriman di lembar "Ujian HTML"
+ * memakai aturan penilaian terbaru (nilai, skor aspek, rincian, dan catatan diperbarui).
+ */
+function ujianHTML_nilaiUlang() {
+  var n = UJIAN_HTML.nilaiUlang();
+  Logger.log(n + ' kiriman sudah dinilai ulang.');
 }
 
 /** Jalankan dari editor Apps Script: menampilkan daftar indikator penilaian. */
@@ -54,7 +67,6 @@ function ujianHTML_daftarIndikator() {
 var UJIAN_HTML = (function () {
 
   var NAMA_LEMBAR = 'Ujian HTML';
-  var JUDUL_HALAMAN = 'Biodata Siswa';   // isi <title> yang diharapkan
 
   // Bobot tiap aspek (total 100). Bobot dibagi ke indikator di dalam aspek itu.
   var ASPEK = [
@@ -271,7 +283,7 @@ var UJIAN_HTML = (function () {
   function ringkas(info) {
     var akar = info.akar;
     var body = cariTag(akar, 'body')[0] || akar;
-    var R = { heading: [], bagian: [{ judul: null, blok: [] }], list: [] };
+    var R = { heading: [], bagian: [{ judul: null, blok: [], idx: 0 }], list: [] };
 
     (function jalan(node) {
       (node.anak || []).forEach(function (a) {
@@ -280,7 +292,7 @@ var UJIAN_HTML = (function () {
         if (/^h[1-6]$/.test(a.tag)) {
           var teks = rapikanTeks(teksDari(a)), asli = teksAsli(a);
           R.heading.push({ tag: a.tag, teks: teks, asli: asli });
-          if (a.tag === 'h2') R.bagian.push({ judul: teks, judulAsli: asli, blok: [] });
+          if (a.tag === 'h2') R.bagian.push({ judul: teks, judulAsli: asli, blok: [], idx: R.bagian.length });
           return;
         }
         if (a.tag === 'p') {
@@ -307,7 +319,7 @@ var UJIAN_HTML = (function () {
       doctype: info.doctype,
       html: !!html && html.tertutup && !!cariTag(html, 'body').length,
       head: !!head && head.tertutup && !!title,
-      title: !!title && rapikanTeks(teksDari(title)) === rapikanTeks(JUDUL_HALAMAN),
+      title: !!title && rapikanTeks(teksDari(title)).length > 0,
       body: body !== akar && body.tertutup && (body.anak || []).some(function (x) { return x.tag; })
     };
     return R;
@@ -333,8 +345,6 @@ var UJIAN_HTML = (function () {
     return 1 - sebelum[lb] / Math.max(la, lb);
   }
 
-  /** Skor teks: persis/hampir persis = 1, sedikit salah ketik = 0.7, banyak salah = 0.4 */
-  function skorTeks(a, b) { var s = mirip(a, b); return s >= 0.95 ? 1 : s >= 0.85 ? 0.7 : s >= 0.6 ? 0.4 : 0; }
 
   /** Pasangkan tiap unsur kunci dengan unsur siswa terbaik (tiap unsur siswa dipakai sekali). Hasil 0..1 */
   function pasangkan(kunci, siswa, skor) {
@@ -352,29 +362,33 @@ var UJIAN_HTML = (function () {
     return kunci.length ? total / kunci.length : 1;
   }
 
-  /** Cari bagian siswa yang judulnya paling mirip dengan judul bagian kunci. */
-  function cariBagian(S, judul) {
-    if (judul === null) return S.bagian[0];
-    var terbaik = null, nilai = 0.6;
+  /**
+   * Cari bagian siswa yang sepadan dengan bagian kunci `bag`.
+   * Judul siswa boleh berbeda: bila ada judul yang mirip dipakai itu (siswa mengubah urutan),
+   * bila tidak, dipakai bagian (h2) dengan urutan yang sama.
+   */
+  function cariBagian(S, bag) {
+    if (bag.judul === null) return S.bagian[0];
+    var terbaik = null, nilai = 0.8;
     S.bagian.forEach(function (b) {
       if (b.judul === null) return;
-      var m = mirip(judul, b.judul);
+      var m = mirip(bag.judul, b.judul);
       if (m >= nilai) { nilai = m; terbaik = b; }
     });
-    return terbaik;
+    return terbaik || S.bagian[bag.idx] || null;
   }
 
   /** List siswa untuk list kunci: di bagian (h2) yang sama; bila bagian tidak ada, list ke-n di halaman. */
-  function cariList(S, judulBagian, urutan, urutanGlobal) {
-    var bag = cariBagian(S, judulBagian);
+  function cariList(S, bagKunci, urutan, urutanGlobal) {
+    var bag = cariBagian(S, bagKunci);
     var calon = bag ? bag.blok.filter(function (b) { return b.jenis === 'list'; }) : [];
     if (calon[urutan]) return calon[urutan];
     return bag ? null : (S.list[urutanGlobal] || null);
   }
 
   /** Paragraf siswa di bagian yang sama (urutan ke-n), atau null. */
-  function cariParagraf(S, judulBagian, urutan) {
-    var bag = cariBagian(S, judulBagian);
+  function cariParagraf(S, bagKunci, urutan) {
+    var bag = cariBagian(S, bagKunci);
     var p = bag ? bag.blok.filter(function (b) { return b.jenis === 'p'; }) : [];
     return p[urutan] || null;
   }
@@ -398,72 +412,65 @@ var UJIAN_HTML = (function () {
     tambah('A', '<!DOCTYPE html> ditulis di baris paling awal', 1, function (S) { return S.struktur.doctype ? 1 : 0; });
     tambah('A', '<html> membungkus seluruh halaman, ditutup dengan benar', 1, function (S) { return S.struktur.html ? 1 : 0; });
     tambah('A', '<head> berisi <title>, ditutup dengan benar', 1, function (S) { return S.struktur.head ? 1 : 0; });
-    tambah('A', 'Isi <title> adalah "' + JUDUL_HALAMAN + '"', 1, function (S) { return S.struktur.title ? 1 : 0; });
+    tambah('A', '<title> berisi judul halaman (tulisan bebas)', 1, function (S) { return S.struktur.title ? 1 : 0; });
     tambah('A', '<body> berisi seluruh isi halaman, ditutup dengan benar', 1, function (S) { return S.struktur.body ? 1 : 0; });
 
-    // B. Heading: satu indikator per heading pada kunci
+    // B. Heading: satu indikator per heading pada kunci. Tulisan judul bebas;
+    //    yang dinilai: heading ke-n dengan tag yang sama ada dan berisi teks.
+    //    Tag heading lain (mis. <h3> untuk <h2>) mendapat setengah.
+    var urutTag = {};
     K.heading.forEach(function (h) {
-      tambah('B', 'Heading <' + h.tag + '> "' + h.asli + '"', 1, function (S) {
-        var terbaik = 0;
-        S.heading.forEach(function (s) { terbaik = Math.max(terbaik, skorTeks(h.teks, s.teks) * (s.tag === h.tag ? 1 : 0.5)); });
-        return terbaik;
+      var ke = urutTag[h.tag] = (urutTag[h.tag] || 0) + 1;
+      tambah('B', 'Heading <' + h.tag + '> ke-' + ke + ' ada (seperti "' + h.asli + '"; tulisan bebas)', 1, function (S) {
+        var sama = S.heading.filter(function (s) { return s.tag === h.tag && s.teks; });
+        if (sama.length >= ke) return 1;
+        var semua = S.heading.filter(function (s) { return s.teks; });
+        var jmlKunci = K.heading.filter(function (x) { return x.tag === h.tag; }).length;
+        // heading dengan tag lain dipakai sebagai pengganti (dihitung setelah yang tagnya benar)
+        var lebih = semua.length - sama.length;
+        var butuh = ke - sama.length;
+        return butuh <= lebih && ke <= jmlKunci ? 0.5 : 0;
       });
     });
 
     // C, D, E, F: per bagian (paragraf dan list).
-    // Siswa MENGGANTI data contoh dengan data pribadi, jadi isi data tidak dicocokkan
-    // huruf per huruf. Yang dicocokkan teksnya hanya judul (heading) dan label Data Diri.
-    var nGlobal = 0, dataContoh = [], formatLokasi = [], labelTebal = [];
+    // Tulisan tidak dicocokkan: isi boleh data pribadi atau sama dengan contoh.
+    var nGlobal = 0, formatLokasi = [], labelTebal = [];
     K.bagian.forEach(function (bag) {
       var nP = 0, nL = 0;
       bag.blok.forEach(function (blok) {
         if (blok.jenis === 'p') {
           var urutP = nP++;
           var minKata = Math.min(6, jumlahKata(blok.teks));
-          tambah('C', 'Paragraf <p> bagian ' + judulTampil(bag) + ' ditulis (kalimat sendiri, min. ' + minKata + ' kata)', 1, function (S) {
-            var p = cariParagraf(S, bag.judul, urutP);
+          tambah('C', 'Paragraf <p> bagian ' + judulTampil(bag) + ' ditulis (min. ' + minKata + ' kata, tulisan bebas)', 1, function (S) {
+            var p = cariParagraf(S, bag, urutP);
             if (!p) return 0;
             return jumlahKata(p.teks) >= minKata ? 1 : jumlahKata(p.teks) > 0 ? 0.5 : 0;
           });
-          if (bag.judul !== null) dataContoh.push({ teks: blok.teks, asli: blok.asli, cari: function (S) { var p = cariParagraf(S, bag.judul, urutP); return p ? [p.teks] : []; } });
           blok.format.forEach(function (f) { formatLokasi.push({ f: f, bag: bag, wadah: 'p', urut: urutP }); });
         } else {
           var urutL = nL++, urutG = nGlobal++;
           var nama = blok.tag === 'ul' ? '<ul> (bertitik)' : '<ol> (bernomor)';
           var berLabel = blok.item.filter(function (it) { return it.label; }).length >= blok.item.length / 2;
           tambah('D', 'Bagian ' + judulTampil(bag) + ' memakai ' + nama + ' dengan ' + blok.item.length + ' item', 1, function (S) {
-            var l = cariList(S, bag.judul, urutL, urutG);
+            var l = cariList(S, bag, urutL, urutG);
             if (!l) return 0;
             var n = l.tag === blok.tag ? 1 : 0;
             return l.item.length === blok.item.length ? n : n * 0.8;
           });
           if (berLabel) {
-            tambah('E', 'Isi ' + blok.item.length + ' item bagian ' + judulTampil(bag) + ': label sama dengan contoh + data pribadi terisi', 1, function (S) {
-              var l = cariList(S, bag.judul, urutL, urutG);
+            tambah('E', 'Isi ' + blok.item.length + ' item bagian ' + judulTampil(bag) + ' terisi (label + data; tulisan bebas)', 1, function (S) {
+              var l = cariList(S, bag, urutL, urutG);
               if (!l) return 0;
-              return pasangkan(blok.item, l.item, function (k, s) {
-                if (!s.label) return 0;
-                return skorTeks(k.label, s.label) * (s.nilai.length >= 1 ? 1 : 0.3);
-              });
-            });
-            blok.item.forEach(function (it) {
-              if (it.nilai) dataContoh.push({ teks: it.nilai, asli: it.nilaiAsli, cari: function (S) {
-                var l = cariList(S, bag.judul, urutL, urutG);
-                return l ? l.item.map(function (x) { return x.nilai; }) : [];
-              } });
+              var terisi = l.item.filter(function (x) { return x.label ? x.nilai.length >= 1 : x.teks.length >= 2; }).length;
+              return Math.min(terisi, blok.item.length) / blok.item.length;
             });
           } else {
-            tambah('E', 'Isi ' + blok.item.length + ' item bagian ' + judulTampil(bag) + ' terisi data pribadi', 1, function (S) {
-              var l = cariList(S, bag.judul, urutL, urutG);
+            tambah('E', 'Isi ' + blok.item.length + ' item bagian ' + judulTampil(bag) + ' terisi (tulisan bebas)', 1, function (S) {
+              var l = cariList(S, bag, urutL, urutG);
               if (!l) return 0;
               var terisi = l.item.filter(function (x) { return x.teks.length >= 2; }).length;
               return Math.min(terisi, blok.item.length) / blok.item.length;
-            });
-            blok.item.forEach(function (it) {
-              dataContoh.push({ teks: it.teks, asli: it.asli, cari: function (S) {
-                var l = cariList(S, bag.judul, urutL, urutG);
-                return l ? l.item.map(function (x) { return x.teks; }) : [];
-              } });
             });
           }
           blok.item.forEach(function (it) {
@@ -476,32 +483,18 @@ var UJIAN_HTML = (function () {
       });
     });
 
-    // E. Data contoh harus diganti dengan data pribadi
-    tambah('E', 'Data contoh sudah diganti dengan data pribadi (tidak menyalin "' + (dataContoh[0] ? dataContoh[0].asli : '') + '", dst.)', 2, function (S) {
-      if (!dataContoh.length) return 1;
-      var diganti = 0, ada = 0;
-      dataContoh.forEach(function (d) {
-        var calon = d.cari(S).filter(function (x) { return x && x.length >= 2; });
-        if (!calon.length) return;
-        ada++;
-        var sama = calon.some(function (x) { return mirip(d.teks, x) >= 0.9; });
-        if (!sama) diganti++;
-      });
-      // Sebagian data boleh sama dengan contoh (mis. sekolah, agama, kelas). Penuh bila >= 60% sudah diganti.
-      return ada ? Math.min(1, (diganti / dataContoh.length) / 0.6) : 0;
-    });
-    daftar[daftar.length - 1].bukanIsi = true;   // tidak ikut menghitung kelengkapan isi
-
     // F. Format teks: label Data Diri tebal (teks dicocokkan) + format lain per lokasi
     if (labelTebal.length) {
       var bagLabel = labelTebal[0].bag;
-      tambah('F', 'Label bagian ' + judulTampil(bagLabel) + ' dicetak tebal (' + labelTebal.length + ' label: "' +
+      tambah('F', 'Label bagian ' + judulTampil(bagLabel) + ' dicetak tebal (' + labelTebal.length + ' label, tulisan bebas, mis. "' +
         labelTebal.slice(0, 2).map(function (x) { return x.f.asli; }).join('", "') + '", …)', 3, function (S) {
-        var l = cariList(S, bagLabel.judul, labelTebal[0].urutL, labelTebal[0].urutG);
+        var l = cariList(S, bagLabel, labelTebal[0].urutL, labelTebal[0].urutG);
         if (!l) return 0;
-        var siswa = [];
-        l.item.forEach(function (x) { x.format.forEach(function (f) { if (f.jenis === 'tebal' && x.label && f.teks === x.label) siswa.push(f.teks); }); });
-        return pasangkan(labelTebal.map(function (x) { return x.f.teks; }), siswa, skorTeks);
+        // Item yang memiliki teks tebal di awal (label), tulisan labelnya bebas
+        var jml = l.item.filter(function (x) {
+          return x.format.some(function (f) { return f.jenis === 'tebal' && f.teks && x.teks.indexOf(f.teks) === 0; });
+        }).length;
+        return Math.min(jml, labelTebal.length) / labelTebal.length;
       });
     }
     // Kelompokkan format lain per (jenis, bagian, wadah)
@@ -514,8 +507,8 @@ var UJIAN_HTML = (function () {
       var g = grup[k];
       var tag = g.jenis === 'tebal' ? '<strong>' : g.jenis === 'miring' ? '<i>' : '<u>';
       var tempat = (g.wadah === 'p' ? 'paragraf' : 'list') + ' bagian ' + judulTampil(g.bag);
-      tambah('F', 'Teks ' + g.jenis + ' ' + tag + ' di ' + tempat + ' (seperti "' + g.contoh.join('", "') + '" pada contoh)', 1, function (S) {
-        var wadah = g.wadah === 'p' ? cariParagraf(S, g.bag.judul, g.urut) : cariList(S, g.bag.judul, g.urut, g.urutG);
+      tambah('F', 'Teks ' + g.jenis + ' ' + tag + ' di ' + tempat + ' (seperti "' + g.contoh.join('", "') + '" pada contoh; tulisan bebas)', 1, function (S) {
+        var wadah = g.wadah === 'p' ? cariParagraf(S, g.bag, g.urut) : cariList(S, g.bag, g.urut, g.urutG);
         if (!wadah) return 0;
         var semua = g.wadah === 'p' ? wadah.format : [].concat.apply([], wadah.item.map(function (it) {
           return it.format.filter(function (f) { return !(it.label && f.teks === it.label); });
@@ -532,16 +525,10 @@ var UJIAN_HTML = (function () {
     tambah('G', 'Tidak ada salah ketik nama tag (tag dikenal HTML)', 2, function (S, info) {
       return Math.max(0, 1 - info.tidakDikenal.length * 0.5);
     });
-    var urutanKunci = K.heading.filter(function (h) { return h.tag === 'h2'; }).map(function (h) { return h.teks; });
-    tambah('G', 'Urutan bagian sama dengan contoh', 2, function (S) {
-      var urutanSiswa = S.heading.filter(function (h) { return h.tag === 'h2'; }).map(function (h) { return h.teks; });
-      // Panjang urutan bersama terpanjang (LCS) dibanding jumlah bagian pada kunci
-      var t = [];
-      for (var i = 0; i <= urutanKunci.length; i++) { t[i] = []; for (var j = 0; j <= urutanSiswa.length; j++) t[i][j] = 0; }
-      for (i = 1; i <= urutanKunci.length; i++) for (j = 1; j <= urutanSiswa.length; j++) {
-        t[i][j] = mirip(urutanKunci[i - 1], urutanSiswa[j - 1]) >= 0.85 ? t[i - 1][j - 1] + 1 : Math.max(t[i - 1][j], t[i][j - 1]);
-      }
-      return urutanKunci.length ? t[urutanKunci.length][urutanSiswa.length] / urutanKunci.length : 1;
+    var jmlBagianKunci = K.heading.filter(function (h) { return h.tag === 'h2'; }).length;
+    tambah('G', 'Jumlah bagian <h2> sama dengan contoh (' + jmlBagianKunci + ' bagian)', 2, function (S) {
+      var n = S.heading.filter(function (h) { return h.tag === 'h2'; }).length;
+      return jmlBagianKunci ? Math.min(n, jmlBagianKunci) / jmlBagianKunci : 1;
     });
 
     // Bagi bobot aspek ke indikator sesuai unit, beri kode A1, A2, …
@@ -613,5 +600,27 @@ var UJIAN_HTML = (function () {
     };
   }
 
-  return { simpan: simpan, rekap: rekap, nilaiKode: nilaiKode, daftarIndikator: daftarIndikator };
+  /** Nilai ulang semua baris di lembar "Ujian HTML" dengan aturan terbaru. */
+  function nilaiUlang() {
+    var lembar = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(NAMA_LEMBAR);
+    if (!lembar || lembar.getLastRow() < 2) return 0;
+    var nA = ASPEK.length, jmlKolom = 8 + nA;
+    var rentang = lembar.getRange(2, 1, lembar.getLastRow() - 1, jmlKolom);
+    var baris = rentang.getValues();
+    var hasilBaru = baris.map(function (r) {
+      var kode = String(r[7 + nA] || '');
+      if (kode.charAt(0) === "'") kode = kode.slice(1);
+      var h = nilaiKode(kode, KUNCI_UJIAN_HTML);
+      var b = r.slice(0, 3).concat([h.nilai]);
+      h.aspek.forEach(function (a) { b.push(a.skor); });
+      b.push(r[4 + nA],
+        h.indikator.map(function (i) { return i.kode + ' ' + i.skor + '/' + i.maks; }).join('; '),
+        h.catatan.join('; '), "'" + kode);
+      return b;
+    });
+    rentang.setValues(hasilBaru);
+    return hasilBaru.length;
+  }
+
+  return { simpan: simpan, rekap: rekap, nilaiKode: nilaiKode, daftarIndikator: daftarIndikator, nilaiUlang: nilaiUlang };
 })();
