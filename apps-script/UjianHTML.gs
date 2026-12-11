@@ -300,7 +300,9 @@ var UJIAN_HTML = (function () {
   /** Hasil: [{ judul, judulAsli, tag, isi }]. Bagian pertama = isi sebelum judul pertama (judul null). */
   function bagiBagian(html) {
     var info = bacaHTML(html);
-    var body = cariTag(info.akar, 'body')[0] || info.akar;
+    // Seluruh dokumen dibaca (bukan hanya <body>), karena browser tetap menampilkan
+    // judul/teks yang ditulis siswa di luar <body>. Isi <head> tetap dilewati.
+    var body = info.akar;
     var bagian = [{ judul: null, judulAsli: '', tag: null, isi: '' }];
     (function jalan(node) {
       (node.anak || []).forEach(function (a) {
