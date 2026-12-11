@@ -18,7 +18,8 @@
  *  PENILAIAN: KEBERADAAN BAGIAN
  *  Halaman contoh (KUNCI_UJIAN_HTML) dibagi menjadi bagian-bagian menurut
  *  judulnya (heading): Biodata Siswa, Data Diri, Hobi, Keahlian,
- *  Riwayat Pendidikan, Cita-cita = 6 bagian. Tiap bagian bernilai sama.
+ *  Riwayat Pendidikan, Cita-cita = 6 bagian. Nilai maksimal NILAI_MAKS (85),
+ *  dibagi rata ke tiap bagian.
  *  Sebuah bagian dibenarkan bila di halaman siswa ADA judulnya dan ADA
  *  isinya. Tulisan, tag, dan format tidak harus sama dengan contoh.
  *  Judul siswa dicocokkan dengan judul contoh yang mirip; bila siswa
@@ -40,7 +41,7 @@ function ujianHTML_tangani(e) {
   return null;
 }
 
-/** Jalankan dari editor Apps Script: menilai kunci terhadap dirinya sendiri. Hasil wajar 100. */
+/** Jalankan dari editor Apps Script: menilai kunci terhadap dirinya sendiri. Hasil wajar 85 (NILAI_MAKS). */
 function ujianHTML_coba() {
   var h = UJIAN_HTML.nilaiKode(KUNCI_UJIAN_HTML, KUNCI_UJIAN_HTML);
   Logger.log('Nilai: ' + h.nilai);
@@ -63,6 +64,7 @@ function ujianHTML_daftarIndikator() {
 var UJIAN_HTML = (function () {
 
   var NAMA_LEMBAR = 'Ujian HTML';
+  var NILAI_MAKS = 85;   // nilai tertinggi bila semua bagian ada (bobot dibagi rata ke tiap bagian)
   var KOLOM_AKHIR = ['Durasi (menit)', 'Rincian Indikator', 'Catatan Kesalahan', 'Kode'];
 
   // ---------------------------------------------------------------
@@ -349,7 +351,7 @@ var UJIAN_HTML = (function () {
   function siapkanKunci(kodeKunci) {
     if (cacheKunci.kode === kodeKunci) return cacheKunci;
     var bagianK = bagiBagian(kodeKunci).filter(function (b) { return b.judul; });
-    var bobot = Math.round(100 / bagianK.length * 100) / 100;
+    var bobot = Math.round(NILAI_MAKS / bagianK.length * 100) / 100;
     var aspek = [], indikator = [];
     bagianK.forEach(function (b, i) {
       var id = String.fromCharCode(65 + i);
@@ -406,7 +408,7 @@ var UJIAN_HTML = (function () {
       return { kode: a.id, bagian: a.nama, skor: Math.round(skor * 100) / 100, maks: a.bobot };
     });
     var total = aspek.reduce(function (s, a) { return s + a.skor; }, 0);
-    var nilai = Math.min(100, Math.round(total));
+    var nilai = Math.min(NILAI_MAKS, Math.round(total));
 
     return { nilai: nilai, aspek: aspek, indikator: hasilInd, catatan: catatan };
   }
